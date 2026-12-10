@@ -56,8 +56,8 @@ window.SITIO = {
         'Atención terapéutica',
         'Evaluaciones: proceso y cambio personal, competencias de padres y madres, VIVA por etapa y tamizaje POSIT'
       ],
-      acceso: 'El acceso lo administra el equipo técnico de FJYA.',
-      enlace: ''
+      acceso: 'Enlace público: se abre en el navegador, sin usuario ni contraseña.',
+      enlace: 'https://app.powerbi.com/view?r=eyJrIjoiYzdkM2JjODItMWQwNS00NDY0LWI0YzMtMWE0NzY3YmVmMDRmIiwidCI6ImM0NDM0YjdmLThlMDEtNDY3Yi05ODhlLWIyYjJmNjI0ZTIyMiJ9&pageName=b7c8d9e0f1a2b3c4d5e6'
     },
     {
       nombre: 'Tablero Fundación Justicia y Amor - Privado',
