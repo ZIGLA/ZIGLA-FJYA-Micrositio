@@ -69,8 +69,14 @@ window.SITIO = {
         'Calidad y completitud de datos',
         'Reportes descargables a Excel'
       ],
-      acceso: 'Uso restringido: contiene datos personales. El acceso lo administra el equipo técnico de FJYA.',
-      enlace: ''
+      acceso: 'Uso restringido: contiene datos personales. No está publicado en línea: cada persona autorizada lo usa de forma local, en su equipo.',
+      enlace: '',
+      // Si hay "contacto", el botón de la tarjeta abre un correo en lugar de un enlace al tablero.
+      contacto: {
+        boton: 'Solicitar el tablero',
+        correo: 'evaluacionymonitoreo@justiciayamor.mx',
+        asunto: 'Solicitud del Tablero Fundación Justicia y Amor - Privado'
+      }
     }
   ],
 

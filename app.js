@@ -72,12 +72,22 @@
       h('span', { class: 'chip ' + (privado ? 'chip-azul' : 'chip-verde'), text: t.paginas + ' páginas' })
     );
     var lista = h('ul', {}, (t.incluye || []).map(function (x) { return h('li', { text: x }); }));
-    var boton = esUrlSegura(t.enlace) && t.enlace
-      ? h('a', { class: 'boton', href: t.enlace, target: '_blank', rel: 'noopener' }, 'Abrir tablero')
-      : h('span', { class: 'boton boton-off', 'aria-disabled': 'true' }, 'Enlace próximamente');
+    var ct = t.contacto || {};
+    var correoValido = typeof ct.correo === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ct.correo);
+    var boton;
+    if (correoValido) {
+      var asunto = ct.asunto ? '?subject=' + encodeURIComponent(ct.asunto) : '';
+      boton = h('a', { class: 'boton', href: 'mailto:' + ct.correo + asunto }, ct.boton || 'Solicitar el tablero');
+    } else if (esUrlSegura(t.enlace) && t.enlace) {
+      boton = h('a', { class: 'boton', href: t.enlace, target: '_blank', rel: 'noopener' }, 'Abrir tablero');
+    } else {
+      boton = h('span', { class: 'boton boton-off', 'aria-disabled': 'true' }, 'Enlace próximamente');
+    }
     lt.appendChild(h('article', { class: 'tab' + (privado ? ' priv' : '') }, cab,
       h('p', { text: t.descripcion }), lista,
-      h('div', { class: 'tab-pie' }, boton, t.acceso ? h('p', { class: 'acceso-txt', text: t.acceso }) : null)
+      h('div', { class: 'tab-pie' }, boton,
+        correoValido ? h('p', { class: 'acceso-txt' }, 'Correo: ', h('a', { href: 'mailto:' + ct.correo, text: ct.correo })) : null,
+        t.acceso ? h('p', { class: 'acceso-txt', text: t.acceso }) : null)
     ));
   });
 
