@@ -37,6 +37,12 @@ Todo se hace desde GitHub, sin instalar nada. Cada cambio se publica solo en uno
 
 **Tablero que no está en línea (el Privado):** en lugar de `enlace`, el bloque lleva `contacto` con el correo al que se solicita; el botón de la tarjeta abre un correo con el asunto ya escrito.
 
+**Preguntas frecuentes:** en `datos.js`, dentro de `preguntas`, copiar un bloque `{ p: 'Pregunta', r: 'Respuesta' }` (con su coma) para agregar otra. Se muestran como lista desplegable en la sección "Ayuda y contacto".
+
+**Contacto:** si `contacto.correo` y `contacto.telefono` quedan vacíos, la caja de contacto muestra el correo de solicitud del tablero Privado. Al completar uno de los dos, pasa a mostrar esos datos.
+
+**Mantenimiento:** cada bloque lleva un `icono` (`refresh`, `alerta` o `base`).
+
 **Subir un documento nuevo**
 1. En la carpeta `documentos`, tocar **Add file → Upload files** y subir el archivo.
 2. Agregar su bloque en `documentos` dentro de `datos.js`.

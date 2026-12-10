@@ -56,6 +56,7 @@ window.SITIO = {
         'Atención terapéutica',
         'Evaluaciones: proceso y cambio personal, competencias de padres y madres, VIVA por etapa y tamizaje POSIT'
       ],
+      etiqueta: 'abierto',   // 'abierto' o 'restringido': define la etiqueta de la tarjeta
       acceso: 'Enlace público: se abre en el navegador, sin usuario ni contraseña.',
       enlace: 'https://app.powerbi.com/view?r=eyJrIjoiYzdkM2JjODItMWQwNS00NDY0LWI0YzMtMWE0NzY3YmVmMDRmIiwidCI6ImM0NDM0YjdmLThlMDEtNDY3Yi05ODhlLWIyYjJmNjI0ZTIyMiJ9&pageName=b7c8d9e0f1a2b3c4d5e6'
     },
@@ -69,6 +70,7 @@ window.SITIO = {
         'Calidad y completitud de datos',
         'Reportes descargables a Excel'
       ],
+      etiqueta: 'restringido',
       acceso: 'Uso restringido: contiene datos personales. No está publicado en línea: cada persona autorizada lo usa de forma local, en su equipo.',
       enlace: '',
       // Si hay "contacto", el botón de la tarjeta abre un correo en lugar de un enlace al tablero.
@@ -108,21 +110,55 @@ window.SITIO = {
   // ------------------------------------------------------------------ MANTENIMIENTO
   mantenimiento: [
     {
+      icono: 'refresh',   // íconos disponibles: refresh, alerta, base
       titulo: 'Actualización de los datos',
       texto: 'Los datos se actualizan de forma programada en Power BI Service. La fecha y hora de la última actualización se ve en la página de inicio del tablero.'
     },
     {
+      icono: 'alerta',
       titulo: 'Si una actualización falla',
       texto: 'Power BI conserva los datos de la última actualización exitosa y registra el error en el historial de actualización del conjunto de datos. La causa más habitual es una credencial vencida.'
     },
     {
+      icono: 'base',
       titulo: 'Cuando cambia la base de datos',
       texto: 'Si la aplicación renombra o elimina una tabla o columna que usa el tablero, la actualización falla o el cálculo queda vacío. Conviene avisar antes al equipo que mantiene el tablero; la documentación indica dónde se usa cada columna.'
     }
   ],
 
+  // ------------------------------------------------------------------ PREGUNTAS FRECUENTES
+  // Para agregar una pregunta, copiar un bloque { p: '...', r: '...' } (con su coma).
+  preguntas: [
+    {
+      p: '¿Cuál es la diferencia entre los dos tableros?',
+      r: 'Comparten el mismo modelo de datos. El Tablero Fundación Justicia y Amor tiene 12 páginas y no incluye las vistas con datos personales. El Tablero Fundación Justicia y Amor - Privado tiene 17 páginas: suma el menú de reportes, el seguimiento individual y la calidad y completitud de los datos.'
+    },
+    {
+      p: '¿Cómo accedo al tablero Privado?',
+      r: 'No está publicado en línea. Se entrega como archivo para usarlo de forma local en el equipo de cada persona autorizada. Para solicitarlo, use el botón “Solicitar el tablero” de su tarjeta.'
+    },
+    {
+      p: '¿Cada cuánto se actualizan los datos?',
+      r: 'La actualización es programada en Power BI Service. La fecha y hora de la última actualización aparece en la página de inicio del tablero.'
+    },
+    {
+      p: '¿Dónde veo cómo se calcula una medida o qué significa un indicador?',
+      r: 'En la documentación técnica, que explica cada medida, en qué páginas se usa y las reglas de negocio que aplica el tablero (secciones “Medidas”, “Fórmulas de las medidas clave” y “Reglas de negocio y definiciones”).'
+    },
+    {
+      p: '¿Dónde están las grabaciones de las clases?',
+      r: 'En la sección “Clases grabadas”. La grabación y los materiales de cada clase se agregan después de que se realiza.'
+    },
+    {
+      p: '¿Qué hago si los datos no se actualizan o el tablero muestra algo inesperado?',
+      r: 'Revise la fecha de última actualización en la página de inicio. Si no es la esperada, avise al equipo técnico de FJYA, que administra la actualización de los datos.'
+    }
+  ],
+
   // ------------------------------------------------------------------ CONTACTO
+  // Si correo y teléfono quedan vacíos, la caja de contacto usa el correo de solicitud del tablero Privado.
   contacto: {
+    titulo: '¿Necesita ayuda?',
     texto: 'Para consultas sobre el tablero o la documentación, escribir al equipo de ZIGLA.',
     correo: '',
     telefono: ''
