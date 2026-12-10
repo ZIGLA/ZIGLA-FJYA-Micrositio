@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tablero de control · Fundación Justicia y Amor</title>
+<meta name="description" content="Documentación, tableros y clases grabadas del tablero de control de Fundación Justicia y Amor, desarrollado por ZIGLA.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera">
+  <div class="cab-in">
+    <a class="marca" href="#inicio" aria-label="Ir al inicio">
+      <img src="img/logo-zigla.png" alt="ZIGLA" height="30">
+      <span class="sep" aria-hidden="true"></span>
+      <img src="img/fjya-simbolo.png" alt="Fundación Justicia y Amor" height="40">
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="menu-btn-txt">Menú</span>
+      <span class="menu-btn-ico" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <nav id="menu" class="menu" aria-label="Principal">
+      <a href="#documentacion">Documentación</a>
+      <a href="#tableros">Tableros</a>
+      <a href="#clases">Clases</a>
+      <a href="#mantenimiento">Mantenimiento</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <section id="inicio" class="hero">
+    <div class="deco deco-a" aria-hidden="true"></div>
+    <div class="deco deco-b" aria-hidden="true"></div>
+    <div class="ancho hero-in">
+      <div class="hero-txt">
+        <p class="kicker">Documentación y materiales</p>
+        <h1>Tablero de control<br>Fundación Justicia y Amor</h1>
+        <div class="regla" aria-hidden="true"></div>
+        <p class="lead">Aquí se reúnen la documentación técnica, los tableros de Power BI y las clases grabadas del tablero de control que ZIGLA desarrolló para los programas VIVA, Ambulatorio, Residencial y MAGIS.</p>
+        <div class="accesos">
+          <a class="acceso" href="#documentacion"><b>Documentación</b><span>Modelo de datos, medidas, relaciones y reglas de negocio.</span></a>
+          <a class="acceso" href="#tableros"><b>Tableros</b><span>Los dos tableros de Power BI y cómo acceder.</span></a>
+          <a class="acceso" href="#clases"><b>Clases grabadas</b><span>Grabaciones y materiales de cada capacitación.</span></a>
+        </div>
+      </div>
+      <div class="hero-vis">
+        <img src="img/fjya-imagotipo.png" alt="Fundación Justicia y Amor" width="320">
+      </div>
+    </div>
+  </section>
+
+  <section id="documentacion" class="sec">
+    <div class="ancho">
+      <p class="kicker">Sección 1</p>
+      <h2>Documentación</h2>
+      <div class="regla" aria-hidden="true"></div>
+      <p class="intro">Referencia para el equipo técnico de FJYA: sirve para mantener, auditar o ampliar el tablero.</p>
+      <div id="lista-documentos" class="docs"></div>
+      <details class="contenido" id="contenido-doc">
+        <summary>Qué contiene la documentación</summary>
+        <ol id="lista-contenido"></ol>
+      </details>
+    </div>
+  </section>
+
+  <section id="tableros" class="sec sec-verde">
+    <div class="ancho">
+      <p class="kicker">Sección 2</p>
+      <h2>Tableros</h2>
+      <div class="regla" aria-hidden="true"></div>
+      <p class="intro">Hay dos tableros que comparten el mismo modelo de datos. Se abren en Power BI Service con un usuario autorizado.</p>
+      <div id="lista-tableros" class="tabs"></div>
+    </div>
+  </section>
+
+  <section id="clases" class="sec">
+    <div class="ancho">
+      <p class="kicker">Sección 3</p>
+      <h2>Clases grabadas</h2>
+      <div class="regla" aria-hidden="true"></div>
+      <p class="intro">Capacitaciones sobre el uso del tablero. La grabación y los materiales se suman después de cada clase.</p>
+      <div id="lista-clases" class="clases"></div>
+    </div>
+  </section>
+
+  <section id="mantenimiento" class="sec sec-azul">
+    <div class="ancho">
+      <p class="kicker">Sección 4</p>
+      <h2>Mantenimiento</h2>
+      <div class="regla" aria-hidden="true"></div>
+      <div id="lista-mantenimiento" class="mant"></div>
+      <p class="nota">El detalle de la rutina de actualización y de los cambios en la base de datos está en la sección “Operación y mantenimiento” de la documentación.</p>
+    </div>
+  </section>
+
+  <section id="contacto" class="sec">
+    <div class="ancho">
+      <p class="kicker">Sección 5</p>
+      <h2>Contacto</h2>
+      <div class="regla" aria-hidden="true"></div>
+      <div id="caja-contacto" class="contacto"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pie">
+  <div class="ancho pie-in">
+    <div class="pie-logos">
+      <img src="img/logo-zigla.png" alt="ZIGLA" height="26">
+      <span class="sep" aria-hidden="true"></span>
+      <img src="img/fjya-simbolo.png" alt="Fundación Justicia y Amor" height="34">
+    </div>
+    <p>Desarrollado por ZIGLA para Fundación Justicia y Amor, I.A.P.</p>
+    <p class="pie-act">Última actualización del sitio: <span id="fecha-actualizado"></span></p>
+  </div>
+</footer>
+
+<noscript><p class="sin-js">Para ver el contenido de este sitio es necesario activar JavaScript en el navegador.</p></noscript>
+<script src="datos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
