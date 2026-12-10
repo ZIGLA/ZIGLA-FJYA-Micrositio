@@ -53,6 +53,8 @@ Los PDF no están en este repositorio: viven en Google Drive, con acceso solo pa
 
 **Mostrar la sesión 4 (optativa):** en `sesiones.s4`, cambiar `visible` a `true` y completar `fecha`.
 
+**Cambiar los pasos de "Empezar":** en la página `empezar` de `datos.js`, cada paso es un bloque `{ titulo: '…', texto: '…' }` dentro de `pasos`. Un paso o una tarjeta puede llevar un botón con `enlace` y `boton`; si el enlace está vacío, el botón no se muestra.
+
 **Preguntas frecuentes:** en la página `preguntas`, copiar un bloque `{ p: 'Pregunta', r: 'Respuesta' }` (con su coma) para agregar otra.
 
 **Contacto:** el correo se cambia en `ENLACES.correoContacto`.

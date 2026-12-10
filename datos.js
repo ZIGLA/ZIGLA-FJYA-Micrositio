@@ -249,8 +249,9 @@ window.SITIO = {
      5. PÁGINAS (en el orden del menú)
      id: lo que va en la dirección (…/#/id).  menu: nombre corto para el menú.  titulo: nombre completo.
      bloques: lo que se muestra, de arriba hacia abajo. Tipos disponibles:
-       documentos (docs: claves de DOCUMENTOS) · sesiones (ids) · tableros · tarjetas · pasos ·
-       preguntas · contacto · proximamente
+       quees · tableros · documentos (docs: claves de DOCUMENTOS) · sesiones (ids) · tarjetas (columnas: 2 o 3) ·
+       pasos · preguntas · enlaces · contacto · proximamente
+     Una tarjeta o un paso puede llevar  enlace: 'https://…', boton: 'Texto del botón'  (si el enlace está vacío, no se muestra).
      ========================================================================== */
   paginas: [
 
@@ -306,9 +307,80 @@ window.SITIO = {
       intro: 'Los pasos para abrir el tablero por primera vez y usarlo bien.',
       bloques: [
         {
-          tipo: 'proximamente',
-          titulo: 'Primeros pasos',
-          texto: 'Esta página explica cómo instalar Power BI Desktop, descargar la copia vigente, abrirla y usar los botones con Ctrl + clic sin apretar Actualizar. Se publica con la próxima versión del sitio.'
+          tipo: 'tarjetas', columnas: 2,
+          titulo: '¿Qué versión necesita?',
+          intro: 'Depende de lo que vaya a hacer con el tablero.',
+          icono: 'tablero', color: 'ico-azul',
+          items: [
+            {
+              icono: 'globo', color: 'ico-verde',
+              titulo: 'Consultar y filtrar',
+              texto: 'Use la versión pública. Se abre en el navegador con un enlace, sin instalar nada. No permite descargar datos.',
+              enlace: ENLACES.tableroPublico, boton: 'Abrir la versión pública'
+            },
+            {
+              icono: 'candado', color: 'ico-navy',
+              titulo: 'Descargar datos o armar reportes',
+              texto: 'Use la versión privada, en Power BI Desktop. Sigue con los primeros pasos de esta página.'
+            }
+          ]
+        },
+        {
+          tipo: 'pasos',
+          titulo: 'Primeros pasos con la versión privada',
+          intro: 'Se hacen una sola vez; después solo hace falta descargar la copia más reciente.',
+          icono: 'bandera', color: 'ico-verde', fondo: 'verde',
+          pasos: [
+            {
+              titulo: 'Instale Power BI Desktop',
+              texto: 'Se necesita en la computadora (Windows). Es gratuito y se descarga desde Microsoft Store.'
+            },
+            {
+              titulo: 'Descargue la copia vigente de Drive',
+              texto: 'La administración del tablero deja una copia en una carpeta compartida de Drive; el enlace está en la tarjeta de la versión privada, en Inicio. Descargue siempre la más reciente.',
+              enlace: ENLACES.copiaVigente, boton: 'Ir a la copia vigente'
+            },
+            {
+              titulo: 'Ábrala desde su computadora',
+              texto: 'La copia que descarga es suya: puede filtrar y explorar sin afectar a nadie.'
+            },
+            {
+              titulo: 'Anote la fecha de corte',
+              texto: 'Está en el nombre del archivo y es la fecha hasta la que llegan los datos. Es la que hay que poner en cualquier reporte.'
+            }
+          ]
+        },
+        {
+          tipo: 'tarjetas', columnas: 2,
+          titulo: 'Para moverse bien por el tablero',
+          icono: 'grafico', color: 'ico-azul',
+          items: [
+            { icono: 'tablero', color: 'ico-azul', titulo: 'Botones con Ctrl + clic', texto: 'En Power BI Desktop los botones se usan con Ctrl + clic. También puede cambiar de página con las pestañas de abajo.' },
+            { icono: 'alerta', color: 'ico-lima', titulo: 'No apriete Actualizar', texto: 'La copia no tiene acceso a la base de datos y da un error de credenciales. Los datos nuevos llegan con la próxima copia.' },
+            { icono: 'check', color: 'ico-verde', titulo: 'Revise los filtros antes de leer un número', texto: 'Los filtros se combinan entre sí. “Borrar todos los filtros”, en cada página, la deja como al abrirla.' },
+            { icono: 'refresh', color: 'ico-navy', titulo: 'Si algo se rompe, descargue otra copia', texto: 'Si la copia deja de funcionar o algo se borró por error, vuelva a descargarla.' }
+          ]
+        },
+        {
+          tipo: 'preguntas',
+          titulo: 'Si algo no funciona',
+          icono: 'ayuda', color: 'ico-lima', fondo: 'azul',
+          preguntas: [
+            { p: 'Un botón no hace nada', r: 'En Power BI Desktop los botones se usan con Ctrl + clic.' },
+            { p: 'No se ve el mapa', r: 'En Power BI Desktop, abra Archivo › Opciones y configuración › Opciones › Seguridad, permita los objetos visuales de mapa y reinicie Power BI Desktop.' },
+            { p: 'Aparece un error de credenciales', r: 'Es lo que pasa al apretar Actualizar: la copia no tiene acceso a la base de datos. No hace falta actualizar; descargue la copia más reciente de Drive.' }
+          ]
+        },
+        {
+          tipo: 'enlaces',
+          titulo: 'Siguiente paso',
+          intro: 'Con la copia abierta, siga con la guía de su perfil.',
+          icono: 'flecha', color: 'ico-verde',
+          enlaces: [
+            { pagina: 'administracion', texto: 'Administración' },
+            { pagina: 'coordinacion', texto: 'Coordinación de proyectos' },
+            { pagina: 'soporte', texto: 'Soporte administrativo' }
+          ]
         }
       ]
     },

@@ -213,6 +213,11 @@
   }
 
   // ---------- bloques (cada página es una lista de bloques) ----------
+  // Botón opcional de una tarjeta o un paso: solo aparece si hay enlace seguro y texto.
+  function botonDe(item, clase) {
+    if (!item.boton || !esUrlSegura(item.enlace)) return null;
+    return h('div', { class: 'item-acc' }, externo(item.boton, item.enlace, clase, true));
+  }
   var contadorSec = 0;
   function seccion(b, contenido) {
     var id = 'sec-' + (++contadorSec);
@@ -259,11 +264,18 @@
       return c.children.length ? seccion(b, c) : null;
     },
     tarjetas: function (b) {
-      var c = h('div', { class: 'mant' });
+      var c = h('div', { class: 'mant' + (b.columnas === 2 ? ' dos' : '') });
       (b.items || []).forEach(function (m) {
         c.appendChild(rev(h('article', { class: 'mant-it' },
           h('span', { class: 'mant-ico ' + (m.color || 'ico-azul'), 'aria-hidden': 'true' }, ico(m.icono || 'doc')),
-          h('h3', { text: m.titulo }), h('p', { text: m.texto }))));
+          h('h3', { text: m.titulo }), h('p', { text: m.texto }), botonDe(m, 'boton boton-sec'))));
+      });
+      return seccion(b, c);
+    },
+    enlaces: function (b) {
+      var c = h('div', { class: 'hero-cta' });
+      (b.enlaces || []).forEach(function (e) {
+        if (porId[e.pagina]) c.appendChild(h('a', { class: 'boton boton-sec', href: '#/' + e.pagina }, e.texto || porId[e.pagina].titulo, ico('flecha')));
       });
       return seccion(b, c);
     },
@@ -279,7 +291,7 @@
     pasos: function (b) {
       var ol = h('ol', { class: 'pasos' });
       (b.pasos || []).forEach(function (p) {
-        ol.appendChild(rev(h('li', {}, h('b', { text: p.titulo }), p.texto ? h('span', { text: p.texto }) : null)));
+        ol.appendChild(rev(h('li', {}, h('b', { text: p.titulo }), p.texto ? h('span', { text: p.texto }) : null, botonDe(p, 'boton boton-sec'))));
       });
       return seccion(b, ol);
     },
