@@ -123,12 +123,16 @@
     var lista = h('ul', {}, (t.incluye || []).map(function (x) { return h('li', {}, ico('check'), h('span', { text: x })); }));
     var ct = t.contacto || {};
     var pie = [];
+    var corte = (privado && t.copiaVigenteCorte)
+      ? h('p', { class: 'corte' }, ico('calendario'), h('span', {}, h('b', { text: 'Fecha de corte de la copia vigente: ' }), fecha(t.copiaVigenteCorte)))
+      : null;
     if (privado && esUrlSegura(t.copiaVigente)) {
       // Con la copia vigente en Drive: el botón principal la abre y el correo queda para pedir acceso.
-      pie.push(externo('Ir a la copia vigente', t.copiaVigente, 'boton', true));
-      if (t.copiaVigenteCorte) pie.push(h('p', { class: 'corte' }, ico('calendario'), h('span', {}, h('b', { text: 'Fecha de corte de la copia vigente: ' }), fecha(t.copiaVigenteCorte))));
+      pie.push(externo('Ir a la copia vigente', t.copiaVigente, 'boton', true), corte);
       if (esCorreo(ct.correo)) pie.push(h('a', { class: 'boton boton-sec', href: mailto(ct.correo, ct.asunto) }, ico('correo'), ct.botonAcceso || 'Pedir acceso por correo'));
     } else if (esCorreo(ct.correo)) {
+      // Sin enlace a la copia vigente: se avisa que se publicará y el botón abre un correo.
+      if (privado) pie.push(corte || h('p', { class: 'acceso-txt', text: 'El enlace a la copia vigente y su fecha de corte se publican aquí cuando la administración los comparta.' }));
       pie.push(h('a', { class: 'boton', href: mailto(ct.correo, ct.asunto) }, ico('correo'), ct.boton || 'Solicitar el tablero'));
       pie.push(h('p', { class: 'acceso-txt' }, 'Correo: ', h('a', { href: 'mailto:' + ct.correo, text: ct.correo })));
     } else if (esUrlSegura(t.enlace)) {
@@ -220,6 +224,17 @@
   }
 
   var bloques = {
+    quees: function (b) {
+      var texto = h('div', { class: 'quees-txt' }, (b.parrafos || []).map(function (p) { return h('p', { text: p }); }));
+      var puntos = h('div', { class: 'puntos' },
+        b.puntosTitulo ? h('p', { class: 'meta-tit', text: b.puntosTitulo }) : null,
+        (b.puntos || []).map(function (x) {
+          return h('div', { class: 'punto' },
+            h('span', { class: 'acc-ico ' + (x.color || 'ico-azul'), 'aria-hidden': 'true' }, ico(x.icono || 'check')),
+            h('div', {}, h('h3', { text: x.titulo }), h('p', { text: x.texto })));
+        }));
+      return seccion(b, rev(h('div', { class: 'quees' }, texto, puntos)));
+    },
     tableros: function (b) {
       var c = h('div', { class: 'tabs' });
       (D.tableros || []).forEach(function (t) { c.appendChild(tarjetaTablero(t)); });

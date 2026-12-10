@@ -153,7 +153,7 @@ window.SITIO = {
         'Evaluaciones: proceso y cambio personal, competencias de padres y madres, VIVA por etapa y tamizaje POSIT'
       ],
       etiqueta: 'abierto',   // 'abierto' o 'restringido': define la etiqueta de la tarjeta
-      acceso: 'Enlace público: se abre en el navegador, sin usuario ni contraseña. Sirve para consultar y filtrar; no permite descargar datos.',
+      acceso: 'Enlace público: se abre en el navegador, sin usuario ni contraseña y sin instalar nada. Sirve para consultar y filtrar, no permite descargar datos y se actualiza sola.',
       enlace: ENLACES.tableroPublico
     },
     {
@@ -165,10 +165,11 @@ window.SITIO = {
         'Todo el contenido del tablero general',
         'Seguimiento individual: VIVA, Ambulatorio grupal y Ambulatorio individual',
         'Calidad y completitud de datos',
-        'Reportes descargables a Excel'
+        'Reportes descargables a Excel',
+        'Se abre en Power BI Desktop y tiene una fecha de corte'
       ],
       etiqueta: 'restringido',
-      acceso: 'Uso restringido: contiene datos personales. No se publica en línea: se descarga la copia vigente desde Drive y se abre en Power BI Desktop, en el equipo de cada persona autorizada.',
+      acceso: 'Uso restringido: contiene datos personales. No se publica en línea: se descarga la copia vigente desde Drive y se abre en Power BI Desktop. Se comparte solo con quien arma reportes y no se reenvía ni se guarda fuera de FJYA.',
       // Con enlace a la copia vigente (ENLACES.copiaVigente) el botón principal pasa a "Ir a la copia vigente"
       // y el correo queda para pedir acceso. Sin enlace, el botón abre un correo.
       copiaVigente: ENLACES.copiaVigente,
@@ -261,7 +262,7 @@ window.SITIO = {
       hero: {
         kicker: 'ZIGLA · Fundación Justicia y Amor',
         titulo: ['Tablero de control', 'Fundación Justicia y Amor'],
-        texto: 'El tablero de control reúne los datos de los programas VIVA, Ambulatorio, Residencial y MAGIS de la fundación. Aquí está todo lo necesario para usarlo y mantenerlo: las guías, las grabaciones de las jornadas y las respuestas a las dudas más comunes.',
+        texto: 'El tablero reúne en un solo lugar el seguimiento de los programas de la fundación. Aquí están las guías por perfil, las grabaciones de las jornadas y las respuestas a las dudas más comunes.',
         perfilesTitulo: '¿Cuál es su perfil?',
         perfiles: [
           { pagina: 'administracion', titulo: 'Administración', texto: 'Publicar, mantener la actualización y compartir la copia privada.', icono: 'admin', color: 'ico-navy' },
@@ -273,9 +274,24 @@ window.SITIO = {
       },
       bloques: [
         {
+          tipo: 'quees',
+          titulo: 'Qué es el tablero y para qué sirve',
+          icono: 'tablero', color: 'ico-verde',
+          parrafos: [
+            'Es un solo tablero de Power BI que reúne el seguimiento de los programas de la fundación: personas, sesiones, asistencia, avance hacia las metas y evaluaciones.',
+            'Los datos salen de la plataforma de FJYA, donde los equipos cargan personas, sesiones y evaluaciones.'
+          ],
+          puntosTitulo: 'Sirve para',
+          puntos: [
+            { icono: 'grafico', color: 'ico-azul', titulo: 'Usar', texto: 'Encontrar y leer los números de cada programa, con los filtros correctos.' },
+            { icono: 'refresh', color: 'ico-navy', titulo: 'Mantener', texto: 'Actualizar la copia del tablero, controlarla y compartirla con el equipo.' },
+            { icono: 'reporte', color: 'ico-verde', titulo: 'Reportar', texto: 'Preparar reportes para donantes con datos controlados y cuidados.' }
+          ]
+        },
+        {
           tipo: 'tableros',
           titulo: 'Las dos versiones del tablero',
-          intro: 'Comparten el mismo modelo de datos. Cada tarjeta indica cómo acceder.',
+          intro: 'Son datos de una población sensible: el detalle de cada persona queda solo para quien lo necesita para trabajar. Por eso hay dos versiones, con el mismo modelo de datos.',
           icono: 'tablero', color: 'ico-azul', fondo: 'verde'
         }
       ]
