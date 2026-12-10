@@ -12,7 +12,6 @@ Es un sitio estático (HTML, CSS y JavaScript, sin instalación ni compilación)
 | `datos.js` | **El contenido** (documentos, tableros, clases, mantenimiento y contacto). Es el único archivo que se edita para actualizar el sitio. |
 | `estilos.css` | El diseño (colores y tipografía de ZIGLA y FJYA). |
 | `app.js` | Arma las secciones a partir de `datos.js`. |
-| `documentos/` | Los archivos que se pueden descargar (PDF). |
 | `img/` | Logos y favicon. |
 
 ## Cómo actualizar el sitio
@@ -43,14 +42,16 @@ Todo se hace desde GitHub, sin instalar nada. Cada cambio se publica solo en uno
 
 **Mantenimiento:** cada bloque lleva un `icono` (`refresh`, `alerta` o `base`).
 
-**Subir un documento nuevo**
-1. En la carpeta `documentos`, tocar **Add file → Upload files** y subir el archivo.
-2. Agregar su bloque en `documentos` dentro de `datos.js`.
+**Agregar o cambiar un documento**
+Los documentos (PDF) no están en este repositorio: viven en Google Drive, con acceso solo para cuentas de FJYA.
+1. Subir el archivo a la carpeta de Drive. Para corregir uno que ya está, subir una versión nueva del mismo archivo (clic derecho → Administrar versiones): el enlace no cambia y el sitio lo muestra sin tocar nada.
+2. Para un documento nuevo, copiar su enlace de Drive y pegarlo en `archivo`, dentro de un bloque de `documentos` en `datos.js`.
 
 ## Qué NO se puede publicar en este sitio
 
 Este repositorio y el sitio son **públicos**: cualquiera con la dirección puede ver todos los archivos y todo el historial de cambios, incluso lo que se borre después.
 
+- PDF, grabaciones y cualquier otro archivo de trabajo: se guardan en Drive con acceso restringido y el sitio solo los enlaza.
 - Archivos `.pbix`: el modelo de datos incluye nombres, fechas de nacimiento y municipio de personas, muchas menores.
 - Datos de personas, capturas de pantalla con datos reales y exportaciones a Excel.
 - Credenciales, claves, nombre del servidor o de la base de datos.

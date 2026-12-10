@@ -17,7 +17,8 @@ window.SITIO = {
     {
       titulo: 'Documentación técnica y funcional del tablero',
       descripcion: 'Describe qué tablas y columnas de la base de datos usa el tablero, qué se creó en el modelo de Power BI, las medidas y dónde se usa cada una, las relaciones entre tablas, las reglas de negocio y cómo operar y mantener el tablero.',
-      archivo: 'documentos/Documentacion_Tablero_Fundacion_Justicia_y_Amor.pdf',
+      archivo: 'https://drive.google.com/file/d/1gXNyNdmDHJBiBhn13CDJKWlujrsJDBKf/view?usp=drivesdk',   // enlace al archivo en Drive
+      nota: 'Se abre en Google Drive. Hace falta una cuenta de FJYA con acceso.',
       formato: 'PDF',
       paginas: 57,
       tamano: '3,5 MB',

@@ -66,7 +66,11 @@
   var abierto = (D.tableros || []).filter(function (t) { return t.enlace && esUrlSegura(t.enlace); })[0];
   var docPrincipal = (D.documentos || [])[0];
   if (abierto) cta.appendChild(externo('Abrir el tablero', abierto.enlace, 'boton boton-verde'));
-  if (docPrincipal) cta.appendChild(h('a', { class: 'boton boton-sec', href: docPrincipal.archivo, download: '' }, ico('descargar'), 'Descargar la documentación'));
+  function enDrive(u) { return typeof u === 'string' && /^https:\/\/(drive|docs)\.google\.com\//i.test(u); }
+  if (docPrincipal) {
+    if (enDrive(docPrincipal.archivo)) cta.appendChild(externo('Ver la documentación', docPrincipal.archivo, 'boton boton-sec', true));
+    else cta.appendChild(h('a', { class: 'boton boton-sec', href: docPrincipal.archivo, download: '' }, ico('descargar'), 'Descargar la documentación'));
+  }
 
   // ---------- documentación ----------
   var cd = vaciar($('#lista-documentos'));
@@ -75,10 +79,14 @@
     if (d.paginas) meta.push(h('span', { class: 'chip', text: d.paginas + ' páginas' }));
     if (d.tamano) meta.push(h('span', { class: 'chip chip-gris', text: d.tamano }));
     if (d.fecha) meta.push(h('span', { class: 'chip chip-gris' }, ico('calendario'), 'Versión del ' + fecha(d.fecha)));
-    var acc = h('div', { class: 'doc-acc' },
-      h('a', { class: 'boton', href: d.archivo, download: '' }, ico('descargar'), 'Descargar ' + (d.formato || '')),
-      h('a', { class: 'boton boton-sec', href: d.archivo, target: '_blank', rel: 'noopener' }, 'Abrir en una pestaña', h('span', { class: 'sr', text: ' (se abre en una pestaña nueva)' }))
-    );
+    // Los documentos viven en Drive (acceso solo para cuentas de FJYA); el sitio solo guarda el enlace.
+    var acc = enDrive(d.archivo)
+      ? h('div', { class: 'doc-acc' },
+          externo('Abrir en Drive', d.archivo, 'boton', true),
+          d.nota ? h('p', { class: 'acceso-txt', text: d.nota }) : null)
+      : h('div', { class: 'doc-acc' },
+          h('a', { class: 'boton', href: d.archivo, download: '' }, ico('descargar'), 'Descargar ' + (d.formato || '')),
+          h('a', { class: 'boton boton-sec', href: d.archivo, target: '_blank', rel: 'noopener' }, 'Abrir en una pestaña', h('span', { class: 'sr', text: ' (se abre en una pestaña nueva)' })));
     cd.appendChild(rev(h('article', { class: 'doc' },
       h('div', { class: 'doc-ico', 'aria-hidden': 'true' }, ico('doc'), d.formato || ''),
       h('div', {}, h('h3', { text: d.titulo }), h('p', { text: d.descripcion }), h('div', { class: 'doc-meta' }, meta)),
