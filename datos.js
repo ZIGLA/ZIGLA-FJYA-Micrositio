@@ -41,7 +41,7 @@ var ENLACES = {
 
   // Grabaciones: el ID del video de Drive es la parte larga del enlace  drive.google.com/file/d/ESTE_ID/view
   // (solo se publican con permiso de FJYA y después de cortar los tramos con nombres de personas).
-  grabacion: { s1: '', s2: '', s3: '', s4: '' },
+  grabacion: { s1: '1XgefvbG0NvpJ16TfYNtRd-QA6UD8EoFn', s2: '', s3: '', s4: '' },
 
   // Presentaciones de cada sesión (pegar el enlace del PDF en Drive; si queda vacío, la sesión muestra "Próximamente").
   presentacion: { s1: '', s2: '', s3: '', s4: '' },
