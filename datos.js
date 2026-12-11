@@ -269,7 +269,7 @@ window.SITIO = {
       hero: {
         kicker: 'ZIGLA · Fundación Justicia y Amor',
         titulo: ['Tablero de control', 'Fundación Justicia y Amor'],
-        texto: 'El tablero reúne en un solo lugar el seguimiento de los programas de la fundación. Aquí están las guías por perfil, las grabaciones de las jornadas y las respuestas a las dudas más comunes.',
+        texto: 'El tablero reúne en un solo lugar el seguimiento de los programas de la fundación: VIVA, Ambulatorio, Residencial y Magis. Aquí están las guías por perfil, las grabaciones de las jornadas y las respuestas a las dudas más comunes.',
         perfilesTitulo: '¿Cuál es su perfil?',
         perfiles: [
           { pagina: 'administracion', titulo: 'Administración', texto: 'Publicar, mantener la actualización y compartir la copia privada.', icono: 'admin', color: 'ico-navy' },
@@ -352,7 +352,7 @@ window.SITIO = {
             },
             {
               titulo: 'Actualice los datos con su usuario de solo lectura',
-              texto: 'La administración del tablero le entrega un usuario de solo lectura de la base de datos. En Power BI Desktop, abra Archivo › Opciones y configuración › Configuración de origen de datos › Editar permisos, cargue el usuario y use Actualizar.'
+              texto: 'Para actualizar hace falta un usuario de solo lectura de la base de datos: quien lo quiera debe pedirlo a la administración del tablero. Con el usuario, en Power BI Desktop, abra Archivo › Opciones y configuración › Configuración de origen de datos › Editar permisos, cárguelo y use Actualizar.'
             },
             {
               titulo: 'Anote la fecha de corte',
@@ -414,7 +414,7 @@ window.SITIO = {
             { icono: 'refresh', color: 'ico-verde', titulo: 'Actualización de los datos', texto: 'La versión pública se actualiza de forma programada en Power BI Service, 8 veces al día. La fecha y hora de la última actualización se ve en la página de inicio del tablero.' },
             { icono: 'alerta', color: 'ico-lima', titulo: 'Si una actualización falla', texto: 'Power BI conserva los datos de la última actualización exitosa y registra el error en el historial de actualización del conjunto de datos. La causa más habitual es una credencial vencida.' },
             { icono: 'base', color: 'ico-azul', titulo: 'Cuando cambia la base de datos', texto: 'Si la aplicación renombra o elimina una tabla o columna que usa el tablero, la actualización falla o el cálculo queda vacío. Conviene avisar antes al equipo que mantiene el tablero; la documentación indica dónde se usa cada columna.' },
-            { icono: 'personas', color: 'ico-navy', titulo: 'Usuarios de solo lectura', texto: 'Cada persona que usa la versión privada en su computadora tiene un usuario de solo lectura de la base de datos, que entrega la administración. Con él puede actualizar los datos de su copia.' }
+            { icono: 'personas', color: 'ico-navy', titulo: 'Usuarios de solo lectura', texto: 'Quien use la versión privada en su computadora puede pedir a la administración un usuario de solo lectura de la base de datos. Con él puede actualizar los datos de su copia.' }
           ],
           nota: 'El detalle de la rutina de actualización y de los cambios en la base de datos está en la sección “Operación y mantenimiento” de la documentación técnica.',
           fondo: 'azul'
@@ -522,7 +522,7 @@ window.SITIO = {
             },
             {
               p: '¿Cómo actualizo los datos de mi copia?',
-              r: 'Con el usuario de solo lectura que le entrega la administración del tablero. En Power BI Desktop, abra Archivo › Opciones y configuración › Configuración de origen de datos › Editar permisos, cargue el usuario y use Actualizar.'
+              r: 'Con un usuario de solo lectura, que se pide a la administración del tablero. Con el usuario, en Power BI Desktop, abra Archivo › Opciones y configuración › Configuración de origen de datos › Editar permisos, cárguelo y use Actualizar.'
             },
             {
               p: '¿Puedo cambiar un gráfico o agregar uno?',
