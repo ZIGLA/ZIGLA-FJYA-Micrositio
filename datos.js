@@ -34,10 +34,10 @@ var ENLACES = {
   // Documentos en PDF guardados en Drive (carpeta "6. Micrositio" y "5. Materiales para usuarios").
   // Pegar el enlace del archivo (el que termina en /view).
   documentacionTecnica: 'https://drive.google.com/file/d/1gXNyNdmDHJBiBhn13CDJKWlujrsJDBKf/view?usp=drivesdk',
-  manualAdministrador: '',
-  guiaCoordinacion: '',
-  guiaSoporte: '',
-  diccionario: '',
+  manualAdministrador: 'https://drive.google.com/file/d/1qQ_tnWWxYPoGNN_slmfspPkjyN8PP-Gv/view?usp=drivesdk',
+  guiaCoordinacion: 'https://drive.google.com/file/d/1VwyXQnYjteJTkDSrAQgGQyrQxE1-w6Am/view?usp=drivesdk',
+  guiaSoporte: 'https://drive.google.com/file/d/1v78VJZc0sBB71S3T4z_j4PGL_F-Bc959/view?usp=drivesdk',
+  diccionario: 'https://drive.google.com/file/d/1J0qPCsZ0lcqyors4kJaRYjUu_Mw66cUh/view?usp=drivesdk',
 
   // Grabaciones: el ID del video de Drive es la parte larga del enlace  drive.google.com/file/d/ESTE_ID/view
   // (solo se publican con permiso de FJYA y después de cortar los tramos con nombres de personas).
@@ -57,10 +57,10 @@ var FECHAS = {
 
   // Fecha de cada documento (la del archivo que está en Drive).
   documentacionTecnica: '2026-12-09',
-  manualAdministrador: '',
-  guiaCoordinacion: '',
-  guiaSoporte: '',
-  diccionario: ''
+  manualAdministrador: '2026-12-11',
+  guiaCoordinacion: '2026-12-11',
+  guiaSoporte: '2026-12-11',
+  diccionario: '2026-12-11'
 };
 
 
@@ -92,6 +92,8 @@ window.SITIO = {
       descripcion: 'Cómo mantener el tablero: publicar la versión pública, dejar andando la actualización programada y preparar y compartir la copia de la versión privada.',
       archivo: ENLACES.manualAdministrador,
       formato: 'PDF',
+      paginas: 5,
+      tamano: '326 KB',
       fecha: FECHAS.manualAdministrador
     },
     tecnica: {
@@ -123,6 +125,8 @@ window.SITIO = {
       descripcion: 'Cómo abrir el tablero (en el navegador o en Power BI Desktop), leer los números de su programa y las evaluaciones, descargar un reporte desde Desktop y saber qué corregir en la plataforma.',
       archivo: ENLACES.guiaCoordinacion,
       formato: 'PDF',
+      paginas: 3,
+      tamano: '284 KB',
       fecha: FECHAS.guiaCoordinacion
     },
     guiaSoporte: {
@@ -130,6 +134,8 @@ window.SITIO = {
       descripcion: 'Cómo sacar de la versión privada lo que hace falta para un reporte: encontrar el dato, descargarlo, controlarlo y mandar solo lo que corresponde.',
       archivo: ENLACES.guiaSoporte,
       formato: 'PDF',
+      paginas: 2,
+      tamano: '259 KB',
       fecha: FECHAS.guiaSoporte
     },
     diccionario: {
@@ -137,6 +143,8 @@ window.SITIO = {
       descripcion: 'Qué cuenta cada indicador del tablero, página por página.',
       archivo: ENLACES.diccionario,
       formato: 'PDF',
+      paginas: 5,
+      tamano: '328 KB',
       fecha: FECHAS.diccionario
     }
   },
