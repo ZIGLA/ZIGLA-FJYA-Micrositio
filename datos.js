@@ -44,7 +44,12 @@ var ENLACES = {
   grabacion: { s1: '1XgefvbG0NvpJ16TfYNtRd-QA6UD8EoFn', s2: '', s3: '', s4: '' },
 
   // Presentaciones de cada sesión (pegar el enlace del PDF en Drive; si queda vacío, la sesión muestra "Próximamente").
-  presentacion: { s1: '', s2: '', s3: '', s4: '' },
+  presentacion: {
+    s1: 'https://drive.google.com/file/d/1nWrK7QLzK_OEvWCrrHLjxMjBIH9wYTci/view?usp=drivesdk',
+    s2: 'https://drive.google.com/file/d/1W4UOva2bAXKs-JhOgz0FmgN5B06W_Sli/view?usp=drivesdk',
+    s3: 'https://drive.google.com/file/d/1m6G3ZBHB_8zaA04gWZx7hRTZPpFPOfw-/view?usp=drivesdk',
+    s4: ''
+  },
 
   // Correo para pedir el tablero, un cambio o avisar un dato que no coincide.
   // (Confirmar con FJYA que es el correo de la administración del tablero.)
