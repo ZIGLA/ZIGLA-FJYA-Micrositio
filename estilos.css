@@ -167,6 +167,7 @@ h3{margin:0 0 6px; font-size:1.15rem; line-height:1.3; color:var(--navy); font-w
 .meta-tit{margin:18px 0 8px; font-size:.8rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--navy)}
 .clase-mats{margin:0; padding:0; list-style:none; display:grid; gap:6px}
 .clase-mats a{display:inline-flex; align-items:center; gap:8px; min-height:32px}
+.mat-prox{display:flex; align-items:center; flex-wrap:wrap; gap:10px; min-height:32px; color:var(--texto2); font-size:.95rem}
 .video{position:relative; width:100%; aspect-ratio:16 / 9; border-radius:var(--radio-m); overflow:hidden; background:#0e1440}
 .video iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
 .video-vacio{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; text-align:center; padding:24px; color:#fff; font-size:.95rem; background:linear-gradient(135deg, var(--navy), var(--navy-2))}

@@ -43,7 +43,7 @@ var ENLACES = {
   // (solo se publican con permiso de FJYA y después de cortar los tramos con nombres de personas).
   grabacion: { s1: '', s2: '', s3: '', s4: '' },
 
-  // Presentaciones de cada sesión (opcional: si queda vacío, no se muestra).
+  // Presentaciones de cada sesión (pegar el enlace del PDF en Drive; si queda vacío, la sesión muestra "Próximamente").
   presentacion: { s1: '', s2: '', s3: '', s4: '' },
 
   // Correo para pedir el tablero, un cambio o avisar un dato que no coincide.
@@ -119,7 +119,7 @@ window.SITIO = {
       ]
     },
     guiaCoordinacion: {
-      titulo: 'Guía para encargados de proyectos',
+      titulo: 'Guía para coordinación de proyectos',
       descripcion: 'Cómo abrir el tablero, leer los números de su programa y las evaluaciones, y saber qué corregir en la plataforma.',
       archivo: ENLACES.guiaCoordinacion,
       formato: 'PDF',
@@ -159,7 +159,7 @@ window.SITIO = {
         'Evaluaciones: proceso y cambio personal, competencias de padres y madres, VIVA por etapa y tamizaje POSIT'
       ],
       etiqueta: 'abierto',   // 'abierto' o 'restringido': define la etiqueta de la tarjeta
-      acceso: 'Enlace público: se abre en el navegador, sin usuario ni contraseña y sin instalar nada. Sirve para consultar y filtrar, no permite descargar datos y se actualiza sola.',
+      acceso: 'Enlace público: se abre en el navegador, sin usuario ni contraseña y sin instalar nada. Sirve para consultar y filtrar, no permite descargar datos y se actualiza sola, 8 veces al día.',
       enlace: ENLACES.tableroPublico
     },
     {
@@ -214,10 +214,10 @@ window.SITIO = {
     },
     s2: {
       numero: 2,
-      titulo: 'Coordinación de programas',
+      titulo: 'Coordinación de proyectos',
       visible: true,
       fecha: '2026-12-10',
-      duracion: '2 horas',
+      duracion: '1 hora',
       publico: 'Coordinadores de VIVA y de Ambulatorio',
       version: 'Versión pública',
       video: { tipo: 'drive', id: ENLACES.grabacion.s2 },
@@ -334,7 +334,7 @@ window.SITIO = {
         {
           tipo: 'pasos',
           titulo: 'Primeros pasos con la versión privada',
-          intro: 'Se hacen una sola vez; después solo hace falta descargar la copia más reciente.',
+          intro: 'Se hacen una sola vez; después alcanza con actualizar los datos o con descargar la copia más reciente.',
           icono: 'bandera', color: 'ico-verde', fondo: 'verde',
           pasos: [
             {
@@ -351,8 +351,12 @@ window.SITIO = {
               texto: 'La copia que descarga es suya: puede filtrar y explorar sin afectar a nadie.'
             },
             {
+              titulo: 'Actualice los datos con su usuario de solo lectura',
+              texto: 'La administración del tablero le entrega un usuario de solo lectura de la base de datos. En Power BI Desktop, abra Archivo › Opciones y configuración › Configuración de origen de datos › Editar permisos, cargue el usuario y use Actualizar.'
+            },
+            {
               titulo: 'Anote la fecha de corte',
-              texto: 'Está en el nombre del archivo y es la fecha hasta la que llegan los datos. Es la que hay que poner en cualquier reporte.'
+              texto: 'Es la fecha hasta la que llegan los datos: la del nombre del archivo o, si usted actualizó, la de su actualización. Es la que hay que poner en cualquier reporte.'
             }
           ]
         },
@@ -362,7 +366,7 @@ window.SITIO = {
           icono: 'grafico', color: 'ico-azul',
           items: [
             { icono: 'tablero', color: 'ico-azul', titulo: 'Botones con Ctrl + clic', texto: 'En Power BI Desktop los botones se usan con Ctrl + clic. También puede cambiar de página con las pestañas de abajo.' },
-            { icono: 'alerta', color: 'ico-lima', titulo: 'No apriete Actualizar', texto: 'La copia no tiene acceso a la base de datos y da un error de credenciales. Los datos nuevos llegan con la próxima copia.' },
+            { icono: 'alerta', color: 'ico-lima', titulo: 'Actualizar pide su usuario', texto: 'El botón Actualizar trae los datos más nuevos y necesita su usuario de solo lectura. Si no lo cargó, da un error de credenciales.' },
             { icono: 'check', color: 'ico-verde', titulo: 'Revise los filtros antes de leer un número', texto: 'Los filtros se combinan entre sí. “Borrar todos los filtros”, en cada página, la deja como al abrirla.' },
             { icono: 'refresh', color: 'ico-navy', titulo: 'Si algo se rompe, descargue otra copia', texto: 'Si la copia deja de funcionar o algo se borró por error, vuelva a descargarla.' }
           ]
@@ -374,7 +378,7 @@ window.SITIO = {
           preguntas: [
             { p: 'Un botón no hace nada', r: 'En Power BI Desktop los botones se usan con Ctrl + clic.' },
             { p: 'No se ve el mapa', r: 'En Power BI Desktop, abra Archivo › Opciones y configuración › Opciones › Seguridad, permita los objetos visuales de mapa y reinicie Power BI Desktop.' },
-            { p: 'Aparece un error de credenciales', r: 'Es lo que pasa al apretar Actualizar: la copia no tiene acceso a la base de datos. No hace falta actualizar; descargue la copia más reciente de Drive.' }
+            { p: 'Aparece un error de credenciales al actualizar', r: 'Falta cargar su usuario de solo lectura o la credencial venció. En Power BI Desktop, abra Archivo › Opciones y configuración › Configuración de origen de datos › Editar permisos y cárguelo de nuevo. Si no tiene usuario, pídalo a la administración del tablero.' }
           ]
         },
         {
@@ -402,14 +406,15 @@ window.SITIO = {
         { tipo: 'documentos', titulo: 'Documentos', icono: 'doc', color: 'ico-verde', docs: ['manual', 'tecnica'] },
         { tipo: 'sesiones', titulo: 'Sesión grabada', icono: 'play', color: 'ico-lima', ids: ['s1', 's4'], fondo: 'verde' },
         {
-          tipo: 'tarjetas',
+          tipo: 'tarjetas', columnas: 2,
           titulo: 'Mantenimiento',
           intro: 'Cómo se mantienen al día los datos del tablero y qué hacer si algo cambia o falla.',
           icono: 'refresh', color: 'ico-navy',
           items: [
-            { icono: 'refresh', color: 'ico-verde', titulo: 'Actualización de los datos', texto: 'Los datos se actualizan de forma programada en Power BI Service. La fecha y hora de la última actualización se ve en la página de inicio del tablero.' },
+            { icono: 'refresh', color: 'ico-verde', titulo: 'Actualización de los datos', texto: 'La versión pública se actualiza de forma programada en Power BI Service, 8 veces al día. La fecha y hora de la última actualización se ve en la página de inicio del tablero.' },
             { icono: 'alerta', color: 'ico-lima', titulo: 'Si una actualización falla', texto: 'Power BI conserva los datos de la última actualización exitosa y registra el error en el historial de actualización del conjunto de datos. La causa más habitual es una credencial vencida.' },
-            { icono: 'base', color: 'ico-azul', titulo: 'Cuando cambia la base de datos', texto: 'Si la aplicación renombra o elimina una tabla o columna que usa el tablero, la actualización falla o el cálculo queda vacío. Conviene avisar antes al equipo que mantiene el tablero; la documentación indica dónde se usa cada columna.' }
+            { icono: 'base', color: 'ico-azul', titulo: 'Cuando cambia la base de datos', texto: 'Si la aplicación renombra o elimina una tabla o columna que usa el tablero, la actualización falla o el cálculo queda vacío. Conviene avisar antes al equipo que mantiene el tablero; la documentación indica dónde se usa cada columna.' },
+            { icono: 'personas', color: 'ico-navy', titulo: 'Usuarios de solo lectura', texto: 'Cada persona que usa la versión privada en su computadora tiene un usuario de solo lectura de la base de datos, que entrega la administración. Con él puede actualizar los datos de su copia.' }
           ],
           nota: 'El detalle de la rutina de actualización y de los cambios en la base de datos está en la sección “Operación y mantenimiento” de la documentación técnica.',
           fondo: 'azul'
@@ -423,7 +428,7 @@ window.SITIO = {
       menu: 'Coordinación',
       titulo: 'Coordinación de proyectos',
       icono: 'grafico',
-      intro: 'Guía para encargados de proyectos y la grabación de la sesión 2.',
+      intro: 'Guía para coordinación de proyectos y la grabación de la sesión 2.',
       bloques: [
         { tipo: 'documentos', titulo: 'Guía', icono: 'doc', color: 'ico-verde', docs: ['guiaCoordinacion'] },
         { tipo: 'sesiones', titulo: 'Sesión grabada', icono: 'play', color: 'ico-lima', ids: ['s2'], fondo: 'verde' }
@@ -509,11 +514,15 @@ window.SITIO = {
             },
             {
               p: '¿Cómo accedo a la versión privada?',
-              r: 'No se publica en línea. Se descarga la copia vigente desde Drive y se abre en Power BI Desktop. Para pedirla, escriba al correo de la página “Pedidos y contacto”.'
+              r: 'No se publica en línea. Se descarga la copia vigente desde Drive y se abre en Power BI Desktop. Para pedirla, y para que le den su usuario de solo lectura, escriba al correo de la página “Pedidos y contacto”.'
             },
             {
               p: '¿Cada cuánto se actualizan los datos?',
-              r: 'La versión pública se actualiza de forma programada en Power BI Service y la fecha y hora de la última actualización aparece en su página de inicio. La versión privada es una copia: sus datos llegan hasta la fecha de corte de la copia vigente.'
+              r: 'La versión pública se actualiza sola, 8 veces al día, y la fecha y hora de la última actualización aparece en su página de inicio. La versión privada es una copia: sus datos llegan hasta la fecha de corte de la copia, y cada persona los actualiza cuando quiere con su usuario de solo lectura.'
+            },
+            {
+              p: '¿Cómo actualizo los datos de mi copia?',
+              r: 'Con el usuario de solo lectura que le entrega la administración del tablero. En Power BI Desktop, abra Archivo › Opciones y configuración › Configuración de origen de datos › Editar permisos, cargue el usuario y use Actualizar.'
             },
             {
               p: '¿Puedo cambiar un gráfico o agregar uno?',

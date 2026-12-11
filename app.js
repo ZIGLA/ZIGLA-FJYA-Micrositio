@@ -190,10 +190,13 @@
     var mats = [];
     if (esUrlSegura(s.presentacion)) mats.push({ nombre: 'Presentación de la sesión', enlace: s.presentacion });
     (s.materiales || []).forEach(function (m) { if (m && m.nombre && esUrlSegura(m.enlace)) mats.push(m); });
-    var bloqueMats = mats.length ? [
+    var itemsMats = mats.map(function (m) { return h('li', {}, externo(m.nombre, m.enlace, '', true)); });
+    // Sin enlace a la presentación, la sesión lo avisa en lugar de omitirla.
+    if (!esUrlSegura(s.presentacion)) itemsMats.unshift(h('li', { class: 'mat-prox' }, 'Presentación de la sesión', h('span', { class: 'chip chip-gris', text: 'Próximamente' })));
+    var bloqueMats = [
       h('p', { class: 'meta-tit', text: 'Materiales' }),
-      h('ul', { class: 'clase-mats' }, mats.map(function (m) { return h('li', {}, externo(m.nombre, m.enlace, '', true)); }))
-    ] : null;
+      h('ul', { class: 'clase-mats' }, itemsMats)
+    ];
     return rev(h('article', { class: 'clase' },
       h('div', {},
         h('p', { class: 'clase-fecha' }, 'Sesión ' + s.numero),
