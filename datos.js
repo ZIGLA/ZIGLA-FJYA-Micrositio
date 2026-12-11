@@ -64,6 +64,12 @@ var FECHAS = {
 };
 
 
+// Enlace de correo con el asunto ya escrito (para los botones de las páginas).
+function correoCon(asunto) {
+  return 'mailto:' + ENLACES.correoContacto + '?subject=' + encodeURIComponent(asunto);
+}
+
+
 window.SITIO = {
 
   // Fecha de la última vez que se editó el contenido (se muestra al pie).
@@ -447,10 +453,36 @@ window.SITIO = {
       bloques: [
         { tipo: 'documentos', titulo: 'Documento', icono: 'doc', color: 'ico-verde', docs: ['diccionario'] },
         {
-          tipo: 'proximamente',
-          titulo: 'Qué mira cada página del tablero',
-          texto: 'Aquí va un resumen, página por página, de los indicadores que muestra el tablero.',
-          fondo: 'azul'
+          tipo: 'tabla',
+          titulo: 'Qué responde cada página del tablero',
+          intro: 'Un resumen por página. El diccionario explica cada indicador, de dónde sale y qué tener en cuenta al leerlo.',
+          icono: 'tablero', color: 'ico-azul', fondo: 'azul',
+          columnas: ['Página', 'Preguntas que responde', 'Versión'],
+          filas: [
+            ['Tablero 1: Cobertura y perfil de la población', '¿A cuántas personas llegamos? ¿Qué edad y sexo tienen? ¿En qué municipios y estados están?', 'Pública y privada'],
+            ['Tablero 2: Actividades, sesiones y atención por programa', '¿Cuántas sesiones y talleres dimos, en qué meses y en qué estados? ¿Cuántos grupos están activos? ¿Cuántas terapias hubo?', 'Pública y privada'],
+            ['Tablero 3: Asistencia, permanencia y avance', '¿Cuántas personas siguen activas, cuántas dejaron de venir y cuántas terminaron? ¿Cómo va cada grupo frente a la meta de 24 sesiones?', 'Pública y privada'],
+            ['Tablero 4: Atención terapéutica', '¿Cuántas personas están en terapia, cuántas ingresaron en los últimos 3 meses y cuántas sesiones tiene cada una? Se puede ver por terapeuta.', 'Pública y privada'],
+            ['Evaluaciones de proceso', '¿Cómo cambió el resultado de las personas entre la primera, la segunda y la tercera medición?', 'Pública y privada'],
+            ['Evaluaciones VIVA por etapa', '¿En qué nivel (1 a 4) está cada capacidad? ¿Qué preguntas tienen el nivel más bajo?', 'Pública y privada'],
+            ['Tamizaje POSIT', '¿Qué proporción de las aplicaciones está en riesgo, y en qué áreas?', 'Pública y privada'],
+            ['Seguimiento individual (VIVA, Ambulatorio grupal y Ambulatorio individual)', 'Una fila por persona y una columna por sesión, para el seguimiento caso a caso y para descargar.', 'Solo privada'],
+            ['Calidad y completitud de datos', '¿Qué personas tienen datos incompletos? ¿Quiénes pueden estar duplicadas? ¿Qué grupos y sesiones tienen información pendiente?', 'Solo privada']
+          ]
+        },
+        {
+          tipo: 'tarjetas',
+          titulo: 'Conceptos que usan todas las páginas',
+          intro: 'Conviene tenerlos presentes al leer cualquier número.',
+          icono: 'libro', color: 'ico-verde',
+          items: [
+            { icono: 'base', color: 'ico-azul', titulo: 'Fuente de los datos', texto: 'Todo sale de la plataforma de registro de FJYA. El tablero no corrige ni completa datos: si algo falta o está mal cargado en la plataforma, se ve igual en el tablero.' },
+            { icono: 'personas', color: 'ico-verde', titulo: 'Persona', texto: 'Cada persona registrada en la plataforma. Las personas dadas de baja (registro descartado) no se cuentan.' },
+            { icono: 'doc', color: 'ico-navy', titulo: 'Inscripción', texto: 'El alta de una persona en un programa y, en los programas grupales, en un grupo. Una persona puede tener varias inscripciones.' },
+            { icono: 'check', color: 'ico-lima', titulo: 'Asistencia válida', texto: 'Una asistencia marcada como “presente”. Si la misma asistencia quedó registrada dos veces para la misma sesión, se cuenta una sola vez.' },
+            { icono: 'calendario', color: 'ico-azul', titulo: 'Fechas', texto: 'Los filtros de Año y Mes usan la fecha de la sesión o la fecha de inicio de la inscripción, según el indicador. Los datos confiables son los cargados desde julio de 2026, cuando empezó a usarse la plataforma.' },
+            { icono: 'reloj', color: 'ico-verde', titulo: 'Los últimos 3 meses se cuentan desde hoy', texto: '“Sin asistencia reciente” y “Nuevos ingresos” miran los últimos 3 meses desde el día en que se abre el tablero, no desde la fecha de los datos. En una copia vieja pueden diferir de los de la copia más nueva.' }
+          ]
         }
       ]
     },
@@ -461,10 +493,12 @@ window.SITIO = {
       menu: 'Preguntas',
       titulo: 'Preguntas frecuentes',
       icono: 'ayuda',
-      intro: 'Respuestas a las dudas más comunes. Se suman las que surjan en las jornadas.',
+      intro: 'Respuestas a las dudas más comunes, tomadas de las guías y de las jornadas. Se suman las que surjan.',
       bloques: [
         {
           tipo: 'preguntas',
+          titulo: 'Versiones y acceso',
+          icono: 'tablero', color: 'ico-azul',
           preguntas: [
             {
               p: '¿Cuál es la diferencia entre la versión pública y la versión privada?',
@@ -479,8 +513,85 @@ window.SITIO = {
               r: 'La versión pública se actualiza de forma programada en Power BI Service y la fecha y hora de la última actualización aparece en su página de inicio. La versión privada es una copia: sus datos llegan hasta la fecha de corte de la copia vigente.'
             },
             {
+              p: '¿Puedo cambiar un gráfico o agregar uno?',
+              r: 'En su copia personal, sí, pero esos cambios no llegan a nadie más y se pierden con la próxima copia. Los cambios que valen para todos se piden a la administración del tablero, desde la página “Pedidos y contacto”.'
+            },
+            {
+              p: 'Un botón no hace nada',
+              r: 'En Power BI Desktop los botones se usan con Ctrl + clic.'
+            }
+          ]
+        },
+        {
+          tipo: 'preguntas',
+          titulo: 'Leer los números',
+          icono: 'grafico', color: 'ico-verde', fondo: 'verde',
+          preguntas: [
+            {
+              p: 'Antes de leer o copiar un número, ¿qué reviso?',
+              r: 'Qué filtros están puestos. Los filtros se combinan entre sí y un clic en un gráfico también filtra el resto de la página. “Borrar todos los filtros” deja la página como al abrirla.'
+            },
+            {
+              p: '¿Por qué un número no coincide con mi registro?',
+              r: 'Revise primero los filtros y la fecha de corte de la copia. Si sigue sin coincidir, puede ser un dato mal cargado en la plataforma: la página de calidad de datos de la versión privada ayuda a encontrarlo. Avise con el caso concreto desde la página “Pedidos y contacto”.'
+            },
+            {
+              p: 'Los números de un mes anterior cambiaron. ¿Por qué?',
+              r: 'Los datos de meses anteriores pueden cambiar si alguien completó o corrigió registros en la plataforma. Compare siempre con la misma fecha de corte.'
+            },
+            {
+              p: '¿Por qué “Nuevos ingresos” o “Sin asistencia reciente” cambian de una copia a otra?',
+              r: 'Esos indicadores miran los últimos 3 meses contados desde el día en que se abre el tablero, no desde la fecha de los datos. En una copia vieja pueden no coincidir con los de la copia más nueva.'
+            },
+            {
+              p: 'Una persona aparece dos veces',
+              r: 'Puede estar duplicada en la plataforma. Búsquela en la tabla de posibles duplicados de la página de calidad (versión privada) y avise para que se corrija en la plataforma: el tablero no corrige ni completa datos.'
+            },
+            {
+              p: '¿Cómo sé si las personas mejoraron en una evaluación?',
+              r: 'Use una modalidad de comparación (por ejemplo M1-M2): así se comparan solo las personas que respondieron las dos mediciones.'
+            },
+            {
+              p: '¿Puedo confiar en un promedio de evaluación con pocas personas?',
+              r: 'Con pocas personas evaluadas (menos de 10, por ejemplo), el promedio cambia mucho con un solo caso. Mire siempre la tarjeta “Personas evaluadas”.'
+            }
+          ]
+        },
+        {
+          tipo: 'preguntas',
+          titulo: 'Descargar y reportar',
+          icono: 'descargar', color: 'ico-navy',
+          preguntas: [
+            {
+              p: '¿Cómo descargo los datos de una tabla?',
+              r: 'Solo se puede en la versión privada. Pase el mouse sobre la tabla, abra el menú de los tres puntos y elija Exportar datos: se descarga un archivo CSV que se abre en Excel, con lo que muestra el visual y los filtros que estén puestos.'
+            },
+            {
+              p: 'La descarga trae menos filas de las que esperaba',
+              r: 'Revise los filtros de la página y los que quedaron puestos al hacer clic en un gráfico. “Borrar todos los filtros” los quita todos.'
+            },
+            {
+              p: 'Los acentos se ven mal en Excel',
+              r: 'Abra el archivo desde Datos › Desde texto/CSV y elija la codificación UTF-8.'
+            },
+            {
+              p: '¿Hay un límite de filas por descarga?',
+              r: 'Desde Power BI Desktop, 30.000 filas. Si una tabla tiene más, divida la descarga por año, programa o estado.'
+            },
+            {
+              p: '¿Qué le mando a un donante?',
+              r: 'Solo lo que pidió. Si le alcanzan los totales, no mande listados con nombres. Vea la página “Cuidado de los datos”.'
+            }
+          ]
+        },
+        {
+          tipo: 'preguntas',
+          titulo: 'Dónde está cada cosa',
+          icono: 'libro', color: 'ico-lima', fondo: 'azul',
+          preguntas: [
+            {
               p: '¿Dónde veo cómo se calcula una medida o qué significa un indicador?',
-              r: 'En la documentación técnica (página “Administración”), que explica cada medida, en qué páginas se usa y las reglas de negocio que aplica el tablero, y en el Diccionario de indicadores.'
+              r: 'En el Diccionario de indicadores, y en la documentación técnica (página “Administración”), que explica cada medida, en qué páginas se usa y las reglas de negocio que aplica el tablero.'
             },
             {
               p: '¿Dónde están las grabaciones de las jornadas?',
@@ -500,9 +611,47 @@ window.SITIO = {
       intro: 'Qué se puede descargar, dónde guardarlo y qué mandar a donantes.',
       bloques: [
         {
-          tipo: 'proximamente',
-          titulo: 'Reglas para cuidar los datos personales',
-          texto: 'Esta página resume qué se puede descargar de la versión privada, dónde guardar las descargas y qué enviar a un donante y qué no.'
+          tipo: 'tarjetas',
+          titulo: 'Qué hay que cuidar',
+          intro: 'El tablero tiene información sensible de las personas que acompaña FJYA.',
+          icono: 'candado', color: 'ico-navy',
+          items: [
+            { icono: 'personas', color: 'ico-navy', titulo: 'Los datos de las personas', texto: 'Las vistas de seguimiento individual de la versión privada tienen nombre, edad, sexo, grupo étnico, lugar de residencia y asistencia a terapia. Son datos sensibles.' },
+            { icono: 'candado', color: 'ico-azul', titulo: 'La copia del tablero', texto: 'Tiene los datos de todas las personas. Se comparte solo con permiso de Lector y no se reenvía ni se guarda fuera de FJYA.' },
+            { icono: 'descargar', color: 'ico-verde', titulo: 'Las descargas', texto: 'Guárdelas solo en las carpetas de trabajo de la fundación, no las envíe por correo o chat a personas externas y borre las que ya no use.' }
+          ]
+        },
+        {
+          tipo: 'tarjetas', columnas: 2,
+          titulo: 'Qué se puede descargar',
+          icono: 'descargar', color: 'ico-verde', fondo: 'verde',
+          items: [
+            { icono: 'globo', color: 'ico-verde', titulo: 'Versión pública: nada', texto: 'Sirve para consultar y filtrar. No permite descargar datos y no muestra datos de personas.' },
+            { icono: 'candado', color: 'ico-navy', titulo: 'Versión privada: lo que muestra cada tabla', texto: 'Se descarga lo que muestra el visual, con los filtros puestos. Desde Power BI Desktop el límite es de 30.000 filas por descarga: si una tabla tiene más, divida por año, programa o estado.' }
+          ]
+        },
+        {
+          tipo: 'pasos',
+          titulo: 'Cómo descargar y guardar bien',
+          icono: 'descargar', color: 'ico-azul',
+          pasos: [
+            { titulo: 'Ponga los filtros que pide el reporte', texto: 'Programa, año, mes, estado, municipio, comunidad o grupo.' },
+            { titulo: 'Exporte los datos', texto: 'Pase el mouse sobre la tabla, abra el menú de los tres puntos y elija Exportar datos. Se descarga un archivo CSV.' },
+            { titulo: 'Guárdelo con un nombre que diga qué es y la fecha de corte', texto: 'Por ejemplo: qué datos son, el territorio, el período y la fecha de corte de la copia.' },
+            { titulo: 'Ábralo en Excel', texto: 'Si los acentos se ven mal, use Datos › Desde texto/CSV y elija la codificación UTF-8.' }
+          ]
+        },
+        {
+          tipo: 'pasos',
+          titulo: 'Antes de mandar algo a un donante',
+          icono: 'reporte', color: 'ico-lima', fondo: 'azul',
+          pasos: [
+            { titulo: 'Mande solo lo que pidió', texto: 'Si al donante le alcanzan los totales, no mande listados con nombres.' },
+            { titulo: 'Quite las columnas que no necesita', texto: 'En especial los nombres y otros datos personales, si el reporte puede ir con totales.' },
+            { titulo: 'Controle la descarga', texto: 'El total de filas o la suma de la descarga tiene que coincidir con la tarjeta de la página con los mismos filtros.' },
+            { titulo: 'Anote la fecha de corte en el reporte', texto: 'Es la fecha que lleva el nombre de la copia del tablero.' }
+          ],
+          nota: 'Estas son las pautas de las guías y de las jornadas. Si FJYA tiene una política de datos personales, esa política manda.'
         }
       ]
     },
@@ -515,7 +664,28 @@ window.SITIO = {
       icono: 'correo',
       intro: 'Cómo pedir un cambio en el tablero o avisar un dato que no coincide.',
       bloques: [
-        { tipo: 'contacto' }
+        {
+          tipo: 'tarjetas',
+          titulo: 'Qué le conviene escribir',
+          icono: 'correo', color: 'ico-azul',
+          items: [
+            {
+              icono: 'grafico', color: 'ico-azul', titulo: 'Pedir un cambio en el tablero',
+              texto: 'Los cambios que valen para todos se piden a la administración del tablero. Cuente en qué página, qué quiere ver distinto y para qué lo necesita. Los cambios que hace en su copia personal no llegan a nadie más.',
+              enlace: correoCon('Pedido de cambio en el tablero'), boton: 'Escribir un pedido'
+            },
+            {
+              icono: 'alerta', color: 'ico-lima', titulo: 'Avisar un dato que no coincide',
+              texto: 'Primero revise los filtros y la fecha de corte de su copia. Si sigue sin coincidir, escriba con el caso concreto: la página, los filtros que tenía puestos, el número que ve, el que esperaba y la fecha de corte. No incluya nombres ni documentos de personas.',
+              enlace: correoCon('Dato que no coincide en el tablero'), boton: 'Avisar un dato'
+            },
+            {
+              icono: 'base', color: 'ico-verde', titulo: 'Datos mal cargados',
+              texto: 'Los duplicados, las localidades mal escritas y los datos incompletos se corrigen en la plataforma, no en el tablero. Cada coordinación corrige los de su programa.'
+            }
+          ]
+        },
+        { tipo: 'contacto', fondo: 'verde' }
       ]
     }
   ],

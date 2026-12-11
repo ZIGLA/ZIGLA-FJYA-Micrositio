@@ -216,6 +216,8 @@
   // Botón opcional de una tarjeta o un paso: solo aparece si hay enlace seguro y texto.
   function botonDe(item, clase) {
     if (!item.boton || !esUrlSegura(item.enlace)) return null;
+    // Un enlace de correo no se abre en una pestaña nueva.
+    if (/^mailto:/i.test(item.enlace)) return h('div', { class: 'item-acc' }, h('a', { class: clase, href: item.enlace }, ico('correo'), item.boton));
     return h('div', { class: 'item-acc' }, externo(item.boton, item.enlace, clase, true));
   }
   var contadorSec = 0;
@@ -271,6 +273,19 @@
           h('h3', { text: m.titulo }), h('p', { text: m.texto }), botonDe(m, 'boton boton-sec'))));
       });
       return seccion(b, c);
+    },
+    tabla: function (b) {
+      var cols = b.columnas || [];
+      var cab = h('thead', {}, h('tr', {}, cols.map(function (c) { return h('th', { scope: 'col', text: c }); })));
+      var cuerpo = h('tbody', {}, (b.filas || []).map(function (f) {
+        return h('tr', {}, f.map(function (celda, i) {
+          var esVersion = /^versi/i.test(cols[i] || '');
+          return h('td', { 'data-label': cols[i] || '' },
+            esVersion ? h('span', { class: 'chip ' + (/solo/i.test(celda) ? 'chip-azul' : 'chip-verde'), text: celda }) : celda);
+        }));
+      }));
+      return seccion(b, rev(h('div', { class: 'tabla-wrap' },
+        h('table', { class: 'tabla' }, h('caption', { class: 'sr', text: b.titulo || '' }), cab, cuerpo))));
     },
     enlaces: function (b) {
       var c = h('div', { class: 'hero-cta' });
