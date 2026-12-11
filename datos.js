@@ -455,20 +455,23 @@ window.SITIO = {
         {
           tipo: 'tabla',
           titulo: 'Qué responde cada página del tablero',
-          intro: 'Un resumen por página. El diccionario explica cada indicador, de dónde sale y qué tener en cuenta al leerlo.',
+          intro: 'Un resumen por página, con el nombre que lleva cada botón del tablero. El diccionario explica cada indicador, de dónde sale y qué tener en cuenta al leerlo.',
           icono: 'tablero', color: 'ico-azul', fondo: 'azul',
           columnas: ['Página', 'Preguntas que responde', 'Versión'],
           filas: [
-            ['Tablero 1: Cobertura y perfil de la población', '¿A cuántas personas llegamos? ¿Qué edad y sexo tienen? ¿En qué municipios y estados están?', 'Pública y privada'],
-            ['Tablero 2: Actividades, sesiones y atención por programa', '¿Cuántas sesiones y talleres dimos, en qué meses y en qué estados? ¿Cuántos grupos están activos? ¿Cuántas terapias hubo?', 'Pública y privada'],
-            ['Tablero 3: Asistencia, permanencia y avance', '¿Cuántas personas siguen activas, cuántas dejaron de venir y cuántas terminaron? ¿Cómo va cada grupo frente a la meta de 24 sesiones?', 'Pública y privada'],
-            ['Tablero 4: Atención terapéutica', '¿Cuántas personas están en terapia, cuántas ingresaron en los últimos 3 meses y cuántas sesiones tiene cada una? Se puede ver por terapeuta.', 'Pública y privada'],
-            ['Evaluaciones de proceso', '¿Cómo cambió el resultado de las personas entre la primera, la segunda y la tercera medición?', 'Pública y privada'],
-            ['Evaluaciones VIVA por etapa', '¿En qué nivel (1 a 4) está cada capacidad? ¿Qué preguntas tienen el nivel más bajo?', 'Pública y privada'],
+            ['Cobertura y perfil de la población', '¿A cuántas personas llegamos? ¿Qué edad y sexo tienen? ¿En qué municipios y estados están?', 'Pública y privada'],
+            ['Actividades, sesiones y atención por programa', '¿Cuántas sesiones y talleres dimos, en qué meses y en qué estados? ¿Cuántos grupos están activos? ¿Cuántas terapias hubo?', 'Pública y privada'],
+            ['Asistencia, permanencia y avance', '¿Cuántas personas siguen activas, cuántas dejaron de venir y cuántas terminaron? ¿Cómo va cada grupo frente a la meta de 24 sesiones?', 'Pública y privada'],
+            ['Atención terapéutica', '¿Cuántas personas están en terapia, cuántas ingresaron en los últimos 3 meses y cuántas sesiones tiene cada una? Se puede ver por terapeuta.', 'Pública y privada'],
+            ['Proceso y cambio personal - VIVA y Ambulatorio', '¿Cómo cambió el resultado de las personas entre la primera, la segunda y la tercera medición?', 'Pública y privada'],
+            ['Competencias de padres y madres', '¿Cómo avanzaron las competencias de madres y padres entre una medición y otra?', 'Pública y privada'],
+            ['Evaluaciones VIVA por etapa', '¿En qué nivel (1 a 4) está cada capacidad?', 'Pública y privada'],
+            ['Evaluaciones VIVA por etapa - Detalle por pregunta', '¿Qué preguntas tienen el nivel más bajo?', 'Pública y privada'],
             ['Tamizaje POSIT', '¿Qué proporción de las aplicaciones está en riesgo, y en qué áreas?', 'Pública y privada'],
-            ['Seguimiento individual (VIVA, Ambulatorio grupal y Ambulatorio individual)', 'Una fila por persona y una columna por sesión, para el seguimiento caso a caso y para descargar.', 'Solo privada'],
+            ['Vista VIVA, Vista Ambulatorio Grupal y Vista Ambulatorio Individual - Seguimiento individual', 'Una fila por persona y una columna por sesión, para el seguimiento caso a caso y para descargar.', 'Solo privada'],
             ['Calidad y completitud de datos', '¿Qué personas tienen datos incompletos? ¿Quiénes pueden estar duplicadas? ¿Qué grupos y sesiones tienen información pendiente?', 'Solo privada']
-          ]
+          ],
+          nota: 'En las guías y en el diccionario, las cuatro primeras páginas se llaman “Tablero 1” a “Tablero 4”. Inicio tiene un botón por cada menú: Coordinación de proyectos, Evaluaciones y, en la versión privada, Reportes.'
         },
         {
           tipo: 'tarjetas',
