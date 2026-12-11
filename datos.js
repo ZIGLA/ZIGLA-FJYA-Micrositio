@@ -120,7 +120,7 @@ window.SITIO = {
     },
     guiaCoordinacion: {
       titulo: 'Guía para coordinación de proyectos',
-      descripcion: 'Cómo abrir el tablero, leer los números de su programa y las evaluaciones, y saber qué corregir en la plataforma.',
+      descripcion: 'Cómo abrir el tablero (en el navegador o en Power BI Desktop), leer los números de su programa y las evaluaciones, descargar un reporte desde Desktop y saber qué corregir en la plataforma.',
       archivo: ENLACES.guiaCoordinacion,
       formato: 'PDF',
       fecha: FECHAS.guiaCoordinacion
