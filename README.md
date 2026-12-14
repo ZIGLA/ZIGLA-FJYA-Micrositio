@@ -51,7 +51,7 @@ Los PDF no están en este repositorio: viven en Google Drive, con acceso solo pa
 2. Pegar el ID del video en `ENLACES.grabacion` (el ID es la parte larga del enlace `drive.google.com/file/d/ESTE_ID/view`).
 3. En la sesión correspondiente de `sesiones`, completar `indice` con los minutos de cada bloque, por ejemplo `['0:00', 'Apertura']`.
 
-**Mostrar la sesión 4 (optativa):** en `sesiones.s4`, cambiar `visible` a `true` y completar `fecha`.
+**Segunda parte de la sesión 2:** la sesión 2 se dio en dos encuentros de una hora. La grabación de la parte 2 va en `ENLACES.grabacion.s2b`; mientras esté vacía, la tarjeta dice que la grabación se publicará próximamente.
 
 **Cambiar los pasos de "Empezar":** en la página `empezar` de `datos.js`, cada paso es un bloque `{ titulo: '…', texto: '…' }` dentro de `pasos`. Un paso o una tarjeta puede llevar un botón con `enlace` y `boton`; si el enlace está vacío, el botón no se muestra.
 

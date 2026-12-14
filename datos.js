@@ -41,18 +41,19 @@ var ENLACES = {
 
   // Grabaciones: el ID del video de Drive es la parte larga del enlace  drive.google.com/file/d/ESTE_ID/view
   // (solo se publican con permiso de FJYA y después de cortar los tramos con nombres de personas).
-  grabacion: { s1: '1XgefvbG0NvpJ16TfYNtRd-QA6UD8EoFn', s2: '1IIx21U4RSHSBVU84RJKP0ZaErWP0J5d-', s3: '1bU8V_rt9uuO923ZQI_8i2jdXvm3LEla_', s4: '' },
+  grabacion: { s1: '1XgefvbG0NvpJ16TfYNtRd-QA6UD8EoFn', s2: '1IIx21U4RSHSBVU84RJKP0ZaErWP0J5d-', s2b: '', s3: '1bU8V_rt9uuO923ZQI_8i2jdXvm3LEla_' },
+  // s2b es la segunda parte de la sesión 2 (se dio en dos encuentros de una hora). Pegar acá el ID de su grabación.
 
   // Presentaciones de cada sesión (pegar el enlace del PDF en Drive; si queda vacío, la sesión muestra "Próximamente").
   presentacion: {
     s1: 'https://drive.google.com/file/d/1nWrK7QLzK_OEvWCrrHLjxMjBIH9wYTci/view?usp=drivesdk',
     s2: 'https://drive.google.com/file/d/1W4UOva2bAXKs-JhOgz0FmgN5B06W_Sli/view?usp=drivesdk',
-    s3: 'https://drive.google.com/file/d/1m6G3ZBHB_8zaA04gWZx7hRTZPpFPOfw-/view?usp=drivesdk',
-    s4: ''
+    s3: 'https://drive.google.com/file/d/1m6G3ZBHB_8zaA04gWZx7hRTZPpFPOfw-/view?usp=drivesdk'
+    // La segunda parte de la sesión 2 usa la misma presentación que la primera.
   },
 
   // Correo para pedir el tablero, un cambio o avisar un dato que no coincide.
-  // (Confirmar con FJYA que es el correo de la administración del tablero.)
+  // Es el correo de la administración del tablero (confirmado el 14/12/2026).
   correoContacto: 'evaluacionymonitoreo@justiciayamor.mx'
 };
 
@@ -188,7 +189,7 @@ window.SITIO = {
         'Se abre en Power BI Desktop y tiene una fecha de corte'
       ],
       etiqueta: 'restringido',
-      acceso: 'Uso restringido: contiene datos personales. No se publica en línea: se descarga la copia vigente desde Drive y se abre en Power BI Desktop. Se comparte solo con quien arma reportes y no se reenvía ni se guarda fuera de FJYA.',
+      acceso: 'Uso restringido: contiene datos personales. No se publica en línea: se descarga la copia vigente desde Drive y se abre en Power BI Desktop. Se comparte solo con quien arma reportes y no se reenvía ni se guarda fuera de FJYA. La copia no tiene un horario fijo de actualización: la administración del tablero la actualiza cuando se le pide.',
       // Con enlace a la copia vigente (ENLACES.copiaVigente) el botón principal pasa a "Ir a la copia vigente"
       // y el correo queda para pedir acceso. Sin enlace, el botón abre un correo.
       copiaVigente: ENLACES.copiaVigente,
@@ -206,7 +207,8 @@ window.SITIO = {
 
   /* ==========================================================================
      4. SESIONES (jornadas de capacitación)
-     - visible: false oculta la sesión del sitio (la 4 es optativa: cambiar a true si se hace).
+     - visible: false oculta la sesión del sitio.
+     - parte: si la sesión se dio en varios encuentros, el número de cada parte (la 2 tuvo dos, de una hora cada una).
      - fecha vacía = "Fecha por acordar".
      - video: queda vacío hasta que se publica la grabación editada (ver ENLACES.grabacion).
      - indice: minutos de cada bloque del video ya editado, por ejemplo  ['0:00', 'Apertura'].
@@ -227,6 +229,7 @@ window.SITIO = {
     },
     s2: {
       numero: 2,
+      parte: 1,
       titulo: 'Coordinación de proyectos',
       visible: true,
       fecha: '2026-12-10',
@@ -234,6 +237,19 @@ window.SITIO = {
       publico: 'Coordinadores de VIVA y de Ambulatorio',
       version: 'Versión pública',
       video: { tipo: 'drive', id: ENLACES.grabacion.s2 },
+      presentacion: ENLACES.presentacion.s2,
+      indice: []
+    },
+    // Segunda parte de la sesión 2: no se pudo hacer un encuentro de 2 horas y se dieron dos de 1 hora.
+    s2b: {
+      numero: 2,
+      parte: 2,
+      titulo: 'Coordinación de proyectos',
+      visible: true,
+      fecha: '2026-12-14',
+      duracion: '1 hora',
+      publico: 'Coordinadores de VIVA y de Ambulatorio',
+      video: { tipo: 'drive', id: ENLACES.grabacion.s2b },
       presentacion: ENLACES.presentacion.s2,
       indice: []
     },
@@ -247,18 +263,6 @@ window.SITIO = {
       version: 'Versión privada, en Power BI Desktop',
       video: { tipo: 'drive', id: ENLACES.grabacion.s3 },
       presentacion: ENLACES.presentacion.s3,
-      indice: []
-    },
-    s4: {
-      numero: 4,
-      titulo: 'Cierre técnico (optativa)',
-      visible: false,           // cambiar a true cuando se confirme la sesión
-      fecha: '',                // fecha a acordar con el administrador del tablero
-      duracion: '1 hora y 30 minutos',
-      publico: 'Quienes administran el tablero en FJYA',
-      version: 'Versiones pública y privada',
-      video: { tipo: 'drive', id: ENLACES.grabacion.s4 },
-      presentacion: ENLACES.presentacion.s4,
       indice: []
     }
   },
@@ -417,14 +421,14 @@ window.SITIO = {
       intro: 'Manual del administrador, documentación técnica y la grabación de la sesión 1.',
       bloques: [
         { tipo: 'documentos', titulo: 'Documentos', icono: 'doc', color: 'ico-verde', docs: ['manual', 'tecnica'] },
-        { tipo: 'sesiones', titulo: 'Sesión grabada', icono: 'play', color: 'ico-lima', ids: ['s1', 's4'], fondo: 'verde' },
+        { tipo: 'sesiones', titulo: 'Sesión grabada', icono: 'play', color: 'ico-lima', ids: ['s1'], fondo: 'verde' },
         {
           tipo: 'tarjetas', columnas: 2,
           titulo: 'Mantenimiento',
           intro: 'Cómo se mantienen al día los datos del tablero y qué hacer si algo cambia o falla.',
           icono: 'refresh', color: 'ico-navy',
           items: [
-            { icono: 'refresh', color: 'ico-verde', titulo: 'Actualización de los datos', texto: 'La versión pública se actualiza de forma programada en Power BI Service, 8 veces al día. La fecha y hora de la última actualización se ve en la página de inicio del tablero.' },
+            { icono: 'refresh', color: 'ico-verde', titulo: 'Actualización de los datos', texto: 'La versión pública se actualiza de forma programada en Power BI Service, 8 veces al día. La fecha y hora de la última actualización se ve en la página de inicio del tablero. La copia de la versión privada no tiene horario fijo: se actualiza cuando alguien la pide.' },
             { icono: 'alerta', color: 'ico-lima', titulo: 'Si una actualización falla', texto: 'Power BI conserva los datos de la última actualización exitosa y registra el error en el historial de actualización del conjunto de datos. La causa más habitual es una credencial vencida.' },
             { icono: 'base', color: 'ico-azul', titulo: 'Cuando cambia la base de datos', texto: 'Si la aplicación renombra o elimina una tabla o columna que usa el tablero, la actualización falla o el cálculo queda vacío. Conviene avisar antes al equipo que mantiene el tablero; la documentación indica dónde se usa cada columna.' },
             { icono: 'personas', color: 'ico-navy', titulo: 'Usuarios de solo lectura', texto: 'Quien use la versión privada en su computadora puede pedir a la administración un usuario de solo lectura de la base de datos. Con él puede actualizar los datos de su copia.' }
@@ -441,10 +445,10 @@ window.SITIO = {
       menu: 'Coordinación',
       titulo: 'Coordinación de proyectos',
       icono: 'grafico',
-      intro: 'Guía para coordinación de proyectos y la grabación de la sesión 2.',
+      intro: 'Guía para coordinación de proyectos y las grabaciones de la sesión 2, que se dio en dos encuentros de una hora.',
       bloques: [
         { tipo: 'documentos', titulo: 'Guía', icono: 'doc', color: 'ico-verde', docs: ['guiaCoordinacion'] },
-        { tipo: 'sesiones', titulo: 'Sesión grabada', icono: 'play', color: 'ico-lima', ids: ['s2'], fondo: 'verde' }
+        { tipo: 'sesiones', titulo: 'Sesión grabada', icono: 'play', color: 'ico-lima', ids: ['s2', 's2b'], fondo: 'verde' }
       ]
     },
 
@@ -531,7 +535,7 @@ window.SITIO = {
             },
             {
               p: '¿Cada cuánto se actualizan los datos?',
-              r: 'La versión pública se actualiza sola, 8 veces al día, y la fecha y hora de la última actualización aparece en su página de inicio. La versión privada es una copia: sus datos llegan hasta la fecha de corte de la copia, y cada persona los actualiza cuando quiere con su usuario de solo lectura.'
+              r: 'La versión pública se actualiza sola, 8 veces al día, y la fecha y hora de la última actualización aparece en su página de inicio. La versión privada es una copia: sus datos llegan hasta la fecha de corte de la copia. La administración del tablero deja una copia nueva cuando se le pide (no hay un horario fijo), y cada persona puede actualizar los datos de su copia cuando quiera con su usuario de solo lectura.'
             },
             {
               p: '¿Cómo actualizo los datos de mi copia?',

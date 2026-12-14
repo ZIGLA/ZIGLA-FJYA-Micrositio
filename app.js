@@ -162,7 +162,7 @@
       if (v.tipo === 'drive') { src = 'https://drive.google.com/file/d/' + v.id + '/preview'; abrir = 'https://drive.google.com/file/d/' + v.id + '/view'; }
       else if (v.tipo === 'youtube') { src = 'https://www.youtube-nocookie.com/embed/' + v.id; abrir = 'https://www.youtube.com/watch?v=' + v.id; }
     }
-    var titulo = 'Sesión ' + s.numero + ': ' + s.titulo;
+    var titulo = 'Sesión ' + s.numero + (s.parte ? ', parte ' + s.parte : '') + ': ' + s.titulo;
     if (src) {
       return h('div', {},
         h('div', { class: 'video' }, h('iframe', { src: src, title: 'Grabación de la ' + titulo, loading: 'lazy', allow: 'fullscreen', allowfullscreen: '' })),
@@ -199,7 +199,7 @@
     ];
     return rev(h('article', { class: 'clase' },
       h('div', {},
-        h('p', { class: 'clase-fecha' }, 'Sesión ' + s.numero),
+        h('p', { class: 'clase-fecha' }, 'Sesión ' + s.numero + (s.parte ? ' · parte ' + s.parte : '')),
         h('h3', { text: s.titulo }),
         h('span', { class: 'chip ' + e[1], text: e[0] }),
         meta, bloqueMats),
