@@ -41,8 +41,8 @@ var ENLACES = {
 
   // Grabaciones: el ID del video de Drive es la parte larga del enlace  drive.google.com/file/d/ESTE_ID/view
   // (solo se publican con permiso de FJYA y después de cortar los tramos con nombres de personas).
-  grabacion: { s1: '1XgefvbG0NvpJ16TfYNtRd-QA6UD8EoFn', s2: '1IIx21U4RSHSBVU84RJKP0ZaErWP0J5d-', s2b: '', s3: '1bU8V_rt9uuO923ZQI_8i2jdXvm3LEla_', recorrido: '1i3Id5b9-eKtNt-qpFxHRSoHzSkjGKeyV' },
-  // s2b es la segunda parte de la sesión 2 (se dio en dos encuentros de una hora). Pegar acá el ID de su grabación.
+  grabacion: { s1: '1XgefvbG0NvpJ16TfYNtRd-QA6UD8EoFn', s2: '1IIx21U4RSHSBVU84RJKP0ZaErWP0J5d-', s2b: '1oqCpU9RMxFklNyRevAtXeLZwDvQj9gXA', s3: '1bU8V_rt9uuO923ZQI_8i2jdXvm3LEla_', recorrido: '1i3Id5b9-eKtNt-qpFxHRSoHzSkjGKeyV' },
+  // s2b es la segunda parte de la sesión 2 (se dio en dos encuentros de una hora): grabación recortada sin los primeros 7 minutos.
   // recorrido es el video de la portada: los primeros 16 minutos de la grabación "Capacitación tableros FJYA" (16/12/2026), que muestra qué hay en el sitio y dónde se encuentra cada cosa.
 
   // Presentaciones de cada sesión (pegar el enlace del PDF en Drive; si queda vacío, la sesión muestra "Próximamente").
