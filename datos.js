@@ -41,8 +41,9 @@ var ENLACES = {
 
   // Grabaciones: el ID del video de Drive es la parte larga del enlace  drive.google.com/file/d/ESTE_ID/view
   // (solo se publican con permiso de FJYA y después de cortar los tramos con nombres de personas).
-  grabacion: { s1: '1XgefvbG0NvpJ16TfYNtRd-QA6UD8EoFn', s2: '1IIx21U4RSHSBVU84RJKP0ZaErWP0J5d-', s2b: '', s3: '1bU8V_rt9uuO923ZQI_8i2jdXvm3LEla_' },
+  grabacion: { s1: '1XgefvbG0NvpJ16TfYNtRd-QA6UD8EoFn', s2: '1IIx21U4RSHSBVU84RJKP0ZaErWP0J5d-', s2b: '', s3: '1bU8V_rt9uuO923ZQI_8i2jdXvm3LEla_', recorrido: '1i3Id5b9-eKtNt-qpFxHRSoHzSkjGKeyV' },
   // s2b es la segunda parte de la sesión 2 (se dio en dos encuentros de una hora). Pegar acá el ID de su grabación.
+  // recorrido es el video de la portada: los primeros 16 minutos de la grabación "Capacitación tableros FJYA" (16/12/2026), que muestra qué hay en el sitio y dónde se encuentra cada cosa.
 
   // Presentaciones de cada sesión (pegar el enlace del PDF en Drive; si queda vacío, la sesión muestra "Próximamente").
   presentacion: {
@@ -79,7 +80,7 @@ function correoCon(asunto) {
 window.SITIO = {
 
   // Fecha de la última vez que se editó el contenido (se muestra al pie).
-  actualizado: '2026-12-14',
+  actualizado: '2026-12-16',
 
   enlaces: ENLACES,
   fechas: FECHAS,
@@ -272,7 +273,7 @@ window.SITIO = {
      5. PÁGINAS (en el orden del menú)
      id: lo que va en la dirección (…/#/id).  menu: nombre corto para el menú.  titulo: nombre completo.
      bloques: lo que se muestra, de arriba hacia abajo. Tipos disponibles:
-       quees · tableros · documentos (docs: claves de DOCUMENTOS) · sesiones (ids) · tarjetas (columnas: 2 o 3) ·
+       quees · tableros · documentos (docs: claves de DOCUMENTOS) · sesiones (ids) · video (video: { tipo, id }) · tarjetas (columnas: 2 o 3) ·
        pasos · preguntas · enlaces · contacto · proximamente
      Una tarjeta o un paso puede llevar  enlace: 'https://…', boton: 'Texto del botón'  (si el enlace está vacío, no se muestra).
      ========================================================================== */
@@ -297,6 +298,13 @@ window.SITIO = {
         acciones: ['tableroPublico', 'empezar']
       },
       bloques: [
+        {
+          tipo: 'video',
+          titulo: 'Recorrido por el sitio',
+          intro: 'Un video de 16 minutos que muestra qué hay en el sitio y dónde se encuentra cada cosa.',
+          icono: 'play', color: 'ico-lima', fondo: 'verde',
+          video: { tipo: 'drive', id: ENLACES.grabacion.recorrido }
+        },
         {
           tipo: 'quees',
           titulo: 'Qué es el tablero y para qué sirve',
