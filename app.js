@@ -268,6 +268,26 @@
       });
       return c.children.length ? seccion(b, c) : null;
     },
+    // Un video suelto (sin ficha de sesión). b.video = { tipo: 'drive' | 'youtube', id: '...' }. Sin id muestra "Próximamente".
+    video: function (b) {
+      var v = b.video || {};
+      var src = '', abrir = '';
+      if (v.id && /^[A-Za-z0-9_-]+$/.test(v.id)) {
+        if (v.tipo === 'drive') { src = 'https://drive.google.com/file/d/' + v.id + '/preview'; abrir = 'https://drive.google.com/file/d/' + v.id + '/view'; }
+        else if (v.tipo === 'youtube') { src = 'https://www.youtube-nocookie.com/embed/' + v.id; abrir = 'https://www.youtube.com/watch?v=' + v.id; }
+      }
+      var visor;
+      if (src) {
+        visor = h('div', { class: 'video-solo' },
+          h('div', { class: 'video' }, h('iframe', { src: src, title: b.titulo || 'Video', loading: 'lazy', allow: 'fullscreen', allowfullscreen: '' })),
+          externo('Abrir el video en una pestaña nueva', abrir, 'video-enlace'),
+          v.tipo === 'drive' ? h('p', { class: 'acceso-txt', text: D.notaDrive || '' }) : null);
+      } else {
+        visor = h('div', { class: 'video-solo' },
+          h('div', { class: 'video video-vacio' }, ico('play'), h('span', { text: 'El video se publicará próximamente.' })));
+      }
+      return seccion(b, rev(visor));
+    },
     tarjetas: function (b) {
       var c = h('div', { class: 'mant' + (b.columnas === 2 ? ' dos' : '') });
       (b.items || []).forEach(function (m) {
