@@ -80,7 +80,7 @@ function correoCon(asunto) {
 window.SITIO = {
 
   // Fecha de la última vez que se editó el contenido (se muestra al pie).
-  actualizado: '2026-12-16',
+  actualizado: '2026-12-17',
 
   enlaces: ENLACES,
   fechas: FECHAS,
@@ -364,7 +364,7 @@ window.SITIO = {
           pasos: [
             {
               titulo: 'Instale Power BI Desktop',
-              texto: 'Se necesita en la computadora (Windows). Es gratuito y se descarga desde Microsoft Store.'
+              texto: 'Se necesita en la computadora (Windows). Es gratuito y se descarga desde Microsoft Store o desde https://www.microsoft.com/es-es/download/details.aspx?id=58494'
             },
             {
               titulo: 'Descargue la copia vigente de Drive',
