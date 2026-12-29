@@ -501,7 +501,7 @@ window.SITIO = {
             ['Vista VIVA, Vista Ambulatorio Grupal y Vista Ambulatorio Individual - Seguimiento individual', 'Una fila por persona y una columna por sesión, para el seguimiento caso a caso y para descargar.', 'Solo privada'],
             ['Calidad y completitud de datos', '¿Qué personas tienen datos incompletos? ¿Quiénes pueden estar duplicadas? ¿Qué grupos y sesiones tienen información pendiente?', 'Solo privada']
           ],
-          nota: 'En las guías y en el diccionario, las cuatro primeras páginas se llaman “Tablero 1” a “Tablero 4”. Inicio tiene un botón por cada menú: Coordinación de proyectos, Evaluaciones y, en la versión privada, Reportes.'
+          nota: 'Inicio tiene un botón por cada menú: Coordinación de proyectos, Evaluaciones y, en la versión privada, Reportes.'
         },
         {
           tipo: 'tarjetas',
