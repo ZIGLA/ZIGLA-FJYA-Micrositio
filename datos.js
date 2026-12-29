@@ -352,7 +352,7 @@ window.SITIO = {
             {
               icono: 'candado', color: 'ico-navy',
               titulo: 'Descargar datos o armar reportes',
-              texto: 'Use la versión privada, en Power BI Desktop. Sigue con los primeros pasos de esta página.'
+              texto: 'Use la versión privada, en Power BI Desktop. Siga con los primeros pasos de esta página.'
             }
           ]
         },
