@@ -67,11 +67,11 @@ var FECHAS = {
   copiaVigenteCorte: '',
 
   // Fecha de cada documento (la del archivo que está en Drive).
-  documentacionTecnica: '2026-12-09',
-  manualAdministrador: '2026-12-11',
-  guiaCoordinacion: '2026-12-11',
+  documentacionTecnica: '2026-12-29',
+  manualAdministrador: '2026-12-30',
+  guiaCoordinacion: '2026-12-22',
   guiaSoporte: '2026-12-11',
-  diccionario: '2026-12-11'
+  diccionario: '2026-12-29'
 };
 
 
@@ -104,7 +104,7 @@ window.SITIO = {
       archivo: ENLACES.manualAdministrador,
       formato: 'PDF',
       paginas: 5,
-      tamano: '326 KB',
+      tamano: '225 KB',
       fecha: FECHAS.manualAdministrador
     },
     tecnica: {
@@ -113,7 +113,7 @@ window.SITIO = {
       archivo: ENLACES.documentacionTecnica,
       formato: 'PDF',
       paginas: 57,
-      tamano: '3,5 MB',
+      tamano: '4,4 MB',
       fecha: FECHAS.documentacionTecnica,
       // Se muestra como lista desplegable debajo del documento.
       contiene: [
@@ -155,7 +155,7 @@ window.SITIO = {
       archivo: ENLACES.diccionario,
       formato: 'PDF',
       paginas: 5,
-      tamano: '328 KB',
+      tamano: '182 KB',
       fecha: FECHAS.diccionario
     }
   },
