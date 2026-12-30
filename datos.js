@@ -41,9 +41,13 @@ var ENLACES = {
 
   // Grabaciones: el ID del video de Drive es la parte larga del enlace  drive.google.com/file/d/ESTE_ID/view
   // (solo se publican con permiso de FJYA y después de cortar los tramos con nombres de personas).
-  grabacion: { s1: '1XgefvbG0NvpJ16TfYNtRd-QA6UD8EoFn', s2: '1IIx21U4RSHSBVU84RJKP0ZaErWP0J5d-', s2b: '1oqCpU9RMxFklNyRevAtXeLZwDvQj9gXA', s3: '1bU8V_rt9uuO923ZQI_8i2jdXvm3LEla_', recorrido: '1i3Id5b9-eKtNt-qpFxHRSoHzSkjGKeyV' },
-  // s2b es la segunda parte de la sesión 2 (se dio en dos encuentros de una hora): grabación recortada sin los primeros 7 minutos.
+  grabacion: { s1: '1XgefvbG0NvpJ16TfYNtRd-QA6UD8EoFn', s2: '1IIx21U4RSHSBVU84RJKP0ZaErWP0J5d-', s2b: '1wKevKdnAlt3Y4hPnAcgPAPlxESml-Bqu', s3: '1bU8V_rt9uuO923ZQI_8i2jdXvm3LEla_', recorrido: '1i3Id5b9-eKtNt-qpFxHRSoHzSkjGKeyV' },
+  // s2b es la segunda parte de la sesión 2 (se dio en dos encuentros de una hora): grabación recortada sin los primeros 7 minutos y sin la demostración de cómo cargar el usuario y actualizar los datos (4 min 34 s), que ahora es un video aparte (ENLACES.videoCredenciales) en la página Empezar.
   // recorrido es el video de la portada: los primeros 16 minutos de la grabación "Capacitación tableros FJYA" (16/12/2026), que muestra qué hay en el sitio y dónde se encuentra cada cosa.
+
+  // Video aparte con la demostración de cómo cargar el usuario de solo lectura y actualizar los datos (4 min 34 s).
+  // Está en la carpeta "6. Micrositio" de Drive. La contraseña no se ve en pantalla. Se enlaza desde el paso 4 de Empezar.
+  videoCredenciales: 'https://drive.google.com/file/d/1E2Z9lVGo91yruKuo5XEmsXpX2g7Iq50q/view?usp=drivesdk',
 
   // Presentaciones de cada sesión (pegar el enlace del PDF en Drive; si queda vacío, la sesión muestra "Próximamente").
   presentacion: {
@@ -377,7 +381,8 @@ window.SITIO = {
             },
             {
               titulo: 'Actualice los datos con su usuario de solo lectura',
-              texto: 'Para actualizar hace falta un usuario de solo lectura de la base de datos: quien lo quiera debe pedirlo a la administración del tablero. Con el usuario, en Power BI Desktop, abra Archivo › Opciones y configuración › Configuración de origen de datos › Editar permisos, cárguelo y use Actualizar.'
+              texto: 'Para actualizar hace falta un usuario de solo lectura de la base de datos: quien lo quiera debe pedirlo a la administración del tablero. Con el usuario, en Power BI Desktop, abra Archivo › Opciones y configuración › Configuración de origen de datos › Editar permisos, cárguelo y use Actualizar.',
+              enlace: ENLACES.videoCredenciales, boton: 'Ver cómo se hace en video (4 min)'
             },
             {
               titulo: 'Anote la fecha de corte',
